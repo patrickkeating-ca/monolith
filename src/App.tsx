@@ -164,7 +164,7 @@ export function App() {
         )}
       </AlertGroup>
       <PageSection hasBodyWrapper={false}>
-        {activeScreen === 'overview' && <PortfolioOverview />}
+        {activeScreen === 'overview' && <PortfolioOverview onTradeClick={() => setActiveScreen('trade')} />}
         {activeScreen === 'holdings' && (
           <HoldingsScreen search={search} onSearchChange={setSearch} filteredHoldings={filteredHoldings} />
         )}
@@ -181,13 +181,20 @@ export function App() {
   );
 }
 
-function PortfolioOverview() {
+function PortfolioOverview({ onTradeClick }: { onTradeClick: () => void }) {
   return (
     <main className="screen" style={{ gap: t_global_spacer_400.var }}>
-      <header>
+      <header className="screen-header">
         <Title headingLevel="h1" size="2xl">
           Portfolio Overview
         </Title>
+        <Button
+          variant="primary"
+          onClick={onTradeClick}
+          style={{ backgroundColor: 'hotpink', borderColor: 'hotpink' }}
+        >
+          Trade
+        </Button>
       </header>
       <section className="overview-grid" aria-label="Portfolio summary">
         <Card>
