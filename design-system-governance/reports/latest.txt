@@ -1,0 +1,13 @@
+DESIGN SYSTEM INSPECTION
+
+Design system: PatternFly
+Version: 6.6.0
+
+PatternFly components used: 59
+PatternFly packages: 7
+Local application components: 5
+Design tokens discovered: 13458
+
+Potential local substitutes: 0
+Potential visual overrides: 0
+Unknown classifications: 2

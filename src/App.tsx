@@ -1,0 +1,519 @@
+import { useMemo, useState } from 'react';
+import {
+  ActionGroup,
+  Alert,
+  AlertActionCloseButton,
+  AlertGroup,
+  Button,
+  Card,
+  CardBody,
+  CardTitle,
+  DataList,
+  DataListCell,
+  DataListItem,
+  DataListItemCells,
+  DataListItemRow,
+  DescriptionList,
+  DescriptionListDescription,
+  DescriptionListGroup,
+  DescriptionListTerm,
+  Form,
+  FormGroup,
+  FormSelect,
+  FormSelectOption,
+  Label,
+  Masthead,
+  MastheadBrand,
+  MastheadContent,
+  MastheadMain,
+  Nav,
+  NavItem,
+  NavList,
+  NumberInput,
+  Page,
+  PageSection,
+  PageSidebar,
+  PageSidebarBody,
+  SearchInput,
+  TextInput,
+  Title,
+  Toolbar,
+  ToolbarContent,
+  ToolbarItem
+} from '@patternfly/react-core';
+import { Table, Tbody, Td, Th, Thead, Tr } from '@patternfly/react-table';
+import {
+  Chart,
+  ChartAxis,
+  ChartDonut,
+  ChartGroup,
+  ChartLine,
+  ChartThemeColor,
+  ChartTooltip,
+  ChartVoronoiContainer
+} from '@patternfly/react-charts/victory';
+import { t_global_spacer_400 } from '@patternfly/react-tokens';
+import BellIcon from '@patternfly/react-icons/dist/esm/icons/bell-icon';
+import ChartLineIcon from '@patternfly/react-icons/dist/esm/icons/chart-line-icon';
+import ExchangeAltIcon from '@patternfly/react-icons/dist/esm/icons/exchange-alt-icon';
+import HistoryIcon from '@patternfly/react-icons/dist/esm/icons/history-icon';
+import WalletIcon from '@patternfly/react-icons/dist/esm/icons/wallet-icon';
+import {
+  activity,
+  allocationData,
+  formatCurrency,
+  formatPercent,
+  holdings,
+  portfolioSeries,
+  portfolioSummary
+} from './data';
+
+type Screen = 'overview' | 'holdings' | 'activity' | 'trade';
+
+type TradeDraft = {
+  side: 'Buy' | 'Sell';
+  orderType: 'Market' | 'Limit';
+  symbol: string;
+  quantity: number;
+  limitPrice: string;
+  timeInForce: 'Day' | 'Good till canceled';
+};
+
+const navItems: Array<{ id: Screen; label: string; icon: React.ReactNode }> = [
+  { id: 'overview', label: 'Portfolio Overview', icon: <ChartLineIcon /> },
+  { id: 'holdings', label: 'Holdings', icon: <WalletIcon /> },
+  { id: 'activity', label: 'Activity', icon: <HistoryIcon /> },
+  { id: 'trade', label: 'Trade Ticket', icon: <ExchangeAltIcon /> }
+];
+
+const initialTrade: TradeDraft = {
+  side: 'Buy',
+  orderType: 'Market',
+  symbol: 'VTI',
+  quantity: 1,
+  limitPrice: '',
+  timeInForce: 'Day'
+};
+
+export function App() {
+  const [activeScreen, setActiveScreen] = useState<Screen>('overview');
+  const [search, setSearch] = useState('');
+  const [tradeDraft, setTradeDraft] = useState<TradeDraft>(initialTrade);
+  const [showTradeAlert, setShowTradeAlert] = useState(false);
+
+  const filteredHoldings = useMemo(
+    () =>
+      holdings.filter((holding) => {
+        const normalizedSearch = search.toLowerCase();
+        return (
+          holding.symbol.toLowerCase().includes(normalizedSearch) ||
+          holding.name.toLowerCase().includes(normalizedSearch)
+        );
+      }),
+    [search]
+  );
+
+  const masthead = (
+    <Masthead>
+      <MastheadMain>
+        <MastheadBrand>
+          <span className="app-brand">Investing dashboard POC</span>
+        </MastheadBrand>
+      </MastheadMain>
+      <MastheadContent>
+        <Button variant="plain" aria-label="Notifications" icon={<BellIcon />} />
+      </MastheadContent>
+    </Masthead>
+  );
+
+  const sidebar = (
+    <PageSidebar>
+      <PageSidebarBody>
+        <Nav aria-label="Primary navigation">
+          <NavList>
+            {navItems.map((item) => (
+              <NavItem
+                key={item.id}
+                itemId={item.id}
+                isActive={activeScreen === item.id}
+                preventDefault
+                icon={item.icon}
+                onClick={() => setActiveScreen(item.id)}
+              >
+                {item.label}
+              </NavItem>
+            ))}
+          </NavList>
+        </Nav>
+      </PageSidebarBody>
+    </PageSidebar>
+  );
+
+  return (
+    <Page masthead={masthead} sidebar={sidebar} mainAriaLabel="Investing dashboard">
+      <AlertGroup isToast isLiveRegion>
+        {showTradeAlert && (
+          <Alert
+            title="Mock order staged"
+            variant="success"
+            timeout={5000}
+            actionClose={<AlertActionCloseButton onClose={() => setShowTradeAlert(false)} />}
+          >
+            This proof of concept does not place live trades.
+          </Alert>
+        )}
+      </AlertGroup>
+      <PageSection hasBodyWrapper={false}>
+        {activeScreen === 'overview' && <PortfolioOverview />}
+        {activeScreen === 'holdings' && (
+          <HoldingsScreen search={search} onSearchChange={setSearch} filteredHoldings={filteredHoldings} />
+        )}
+        {activeScreen === 'activity' && <ActivityScreen />}
+        {activeScreen === 'trade' && (
+          <TradeTicket
+            draft={tradeDraft}
+            onDraftChange={setTradeDraft}
+            onSubmit={() => setShowTradeAlert(true)}
+          />
+        )}
+      </PageSection>
+    </Page>
+  );
+}
+
+function PortfolioOverview() {
+  return (
+    <main className="screen" style={{ gap: t_global_spacer_400.var }}>
+      <header>
+        <Title headingLevel="h1" size="2xl">
+          Portfolio Overview
+        </Title>
+      </header>
+      <section className="overview-grid" aria-label="Portfolio summary">
+        <Card>
+          <CardTitle>Total portfolio value</CardTitle>
+          <CardBody>
+            <div className="metric-value">{formatCurrency(portfolioSummary.value)}</div>
+            <Label color="green">{formatPercent(portfolioSummary.dayChangePercent)} today</Label>
+          </CardBody>
+        </Card>
+        <Card>
+          <CardTitle>Cash available</CardTitle>
+          <CardBody>
+            <div className="metric-value">{formatCurrency(portfolioSummary.cash)}</div>
+            <Label color="blue">Ready to trade</Label>
+          </CardBody>
+        </Card>
+        <Card>
+          <CardTitle>Total gain</CardTitle>
+          <CardBody>
+            <div className="metric-value">{formatCurrency(portfolioSummary.totalGain)}</div>
+            <Label color="green">{portfolioSummary.riskProfile}</Label>
+          </CardBody>
+        </Card>
+      </section>
+      <section className="dashboard-grid" aria-label="Portfolio analytics">
+        <Card>
+          <CardTitle>Portfolio value trend</CardTitle>
+          <CardBody>
+            <div className="chart-frame">
+              <Chart
+                ariaDesc="Mock portfolio value over six months"
+                ariaTitle="Portfolio value trend"
+                containerComponent={
+                  <ChartVoronoiContainer
+                    labels={({ datum }) => `${datum.x}: ${formatCurrency(Number(datum.y))}`}
+                    labelComponent={<ChartTooltip />}
+                  />
+                }
+                domainPadding={{ x: 18, y: 20 }}
+                height={260}
+                padding={{ bottom: 45, left: 70, right: 30, top: 20 }}
+                width={720}
+              >
+                <ChartAxis />
+                <ChartAxis dependentAxis tickFormat={(tick) => `$${Number(tick) / 1000}k`} />
+                <ChartGroup>
+                  <ChartLine data={portfolioSeries} />
+                </ChartGroup>
+              </Chart>
+            </div>
+          </CardBody>
+        </Card>
+        <Card>
+          <CardTitle>Allocation</CardTitle>
+          <CardBody>
+            <div className="donut-frame">
+              <ChartDonut
+                ariaDesc="Mock allocation by holding"
+                ariaTitle="Portfolio allocation"
+                constrainToVisibleArea
+                data={allocationData}
+                height={260}
+                labels={({ datum }) => `${datum.x}: ${datum.y}%`}
+                legendData={allocationData.map((datum) => ({ name: `${datum.x} ${datum.y}%` }))}
+                legendOrientation="vertical"
+                legendPosition="right"
+                padding={{ bottom: 20, left: 20, right: 150, top: 20 }}
+                themeColor={ChartThemeColor.multiOrdered}
+                width={420}
+              />
+            </div>
+          </CardBody>
+        </Card>
+      </section>
+    </main>
+  );
+}
+
+function HoldingsScreen({
+  search,
+  onSearchChange,
+  filteredHoldings
+}: {
+  search: string;
+  onSearchChange: (value: string) => void;
+  filteredHoldings: typeof holdings;
+}) {
+  return (
+    <main className="screen" style={{ gap: t_global_spacer_400.var }}>
+      <header className="screen-header">
+        <Title headingLevel="h1" size="2xl">
+          Holdings
+        </Title>
+        <Button variant="primary" onClick={() => onSearchChange('')}>
+          Reset filters
+        </Button>
+      </header>
+      <Card>
+        <Toolbar clearAllFilters={() => onSearchChange('')}>
+          <ToolbarContent>
+            <ToolbarItem>
+              <SearchInput
+                aria-label="Search holdings"
+                placeholder="Search holdings"
+                value={search}
+                onChange={(_event, value) => onSearchChange(value)}
+                onClear={() => onSearchChange('')}
+              />
+            </ToolbarItem>
+          </ToolbarContent>
+        </Toolbar>
+        <Table aria-label="Holdings table">
+          <Thead>
+            <Tr>
+              <Th>Symbol</Th>
+              <Th>Name</Th>
+              <Th>Quantity</Th>
+              <Th>Price</Th>
+              <Th>Day change</Th>
+              <Th>Market value</Th>
+              <Th>Allocation</Th>
+            </Tr>
+          </Thead>
+          <Tbody>
+            {filteredHoldings.map((holding) => (
+              <Tr key={holding.symbol}>
+                <Td dataLabel="Symbol">
+                  <strong>{holding.symbol}</strong>
+                </Td>
+                <Td dataLabel="Name">{holding.name}</Td>
+                <Td dataLabel="Quantity" className="number-cell">
+                  {holding.quantity}
+                </Td>
+                <Td dataLabel="Price" className="number-cell">
+                  {formatCurrency(holding.price)}
+                </Td>
+                <Td dataLabel="Day change" className="number-cell">
+                  <Label color={holding.dayChange >= 0 ? 'green' : 'red'}>{formatPercent(holding.dayChange)}</Label>
+                </Td>
+                <Td dataLabel="Market value" className="number-cell">
+                  {formatCurrency(holding.marketValue)}
+                </Td>
+                <Td dataLabel="Allocation" className="number-cell">
+                  {holding.allocation.toFixed(1)}%
+                </Td>
+              </Tr>
+            ))}
+          </Tbody>
+        </Table>
+      </Card>
+    </main>
+  );
+}
+
+function ActivityScreen() {
+  return (
+    <main className="screen" style={{ gap: t_global_spacer_400.var }}>
+      <Title headingLevel="h1" size="2xl">
+        Activity
+      </Title>
+      <DataList aria-label="Recent account activity" isCompact>
+        {activity.map((item) => (
+          <DataListItem key={item.id} aria-labelledby={`${item.id}-title`}>
+            <DataListItemRow>
+              <DataListItemCells
+                dataListCells={[
+                  <DataListCell key="activity">
+                    <span id={`${item.id}-title`} className="activity-title">
+                      {item.description}
+                    </span>
+                    <span className="activity-meta">
+                      {item.type} - {new Date(item.timestamp).toLocaleString()}
+                    </span>
+                  </DataListCell>,
+                  <DataListCell key="amount" className="number-cell">
+                    {formatCurrency(item.amount)}
+                  </DataListCell>,
+                  <DataListCell key="status">
+                    <Label color={item.status === 'Completed' ? 'green' : 'orange'}>{item.status}</Label>
+                  </DataListCell>
+                ]}
+              />
+            </DataListItemRow>
+          </DataListItem>
+        ))}
+      </DataList>
+    </main>
+  );
+}
+
+function TradeTicket({
+  draft,
+  onDraftChange,
+  onSubmit
+}: {
+  draft: TradeDraft;
+  onDraftChange: (draft: TradeDraft) => void;
+  onSubmit: () => void;
+}) {
+  const selectedHolding = holdings.find((holding) => holding.symbol === draft.symbol);
+  const estimatedValue = (selectedHolding?.price ?? 0) * draft.quantity;
+
+  return (
+    <main className="screen" style={{ gap: t_global_spacer_400.var }}>
+      <Title headingLevel="h1" size="2xl">
+        Trade Ticket
+      </Title>
+      <section className="trade-grid">
+        <Card>
+          <CardTitle>Order form</CardTitle>
+          <CardBody>
+            <Form
+              onSubmit={(event) => {
+                event.preventDefault();
+                onSubmit();
+              }}
+            >
+              <FormGroup label="Side" fieldId="trade-side" isRequired>
+                <FormSelect
+                  id="trade-side"
+                  value={draft.side}
+                  onChange={(_event, value) => onDraftChange({ ...draft, side: value as TradeDraft['side'] })}
+                >
+                  <FormSelectOption value="Buy" label="Buy" />
+                  <FormSelectOption value="Sell" label="Sell" />
+                </FormSelect>
+              </FormGroup>
+              <FormGroup label="Symbol" fieldId="trade-symbol" isRequired>
+                <FormSelect
+                  id="trade-symbol"
+                  value={draft.symbol}
+                  onChange={(_event, value) => onDraftChange({ ...draft, symbol: value })}
+                >
+                  {holdings.map((holding) => (
+                    <FormSelectOption key={holding.symbol} value={holding.symbol} label={holding.symbol} />
+                  ))}
+                </FormSelect>
+              </FormGroup>
+              <FormGroup label="Quantity" fieldId="trade-quantity" isRequired>
+                <NumberInput
+                  value={draft.quantity}
+                  min={1}
+                  inputName="trade-quantity"
+                  inputAriaLabel="Trade quantity"
+                  minusBtnAriaLabel="Decrease quantity"
+                  plusBtnAriaLabel="Increase quantity"
+                  onMinus={() => onDraftChange({ ...draft, quantity: Math.max(1, draft.quantity - 1) })}
+                  onPlus={() => onDraftChange({ ...draft, quantity: draft.quantity + 1 })}
+                  onChange={(event) => {
+                    const value = Number((event.currentTarget as HTMLInputElement).value);
+                    onDraftChange({ ...draft, quantity: Number.isFinite(value) && value > 0 ? value : 1 });
+                  }}
+                />
+              </FormGroup>
+              <FormGroup label="Order type" fieldId="order-type" isRequired>
+                <FormSelect
+                  id="order-type"
+                  value={draft.orderType}
+                  onChange={(_event, value) =>
+                    onDraftChange({ ...draft, orderType: value as TradeDraft['orderType'] })
+                  }
+                >
+                  <FormSelectOption value="Market" label="Market" />
+                  <FormSelectOption value="Limit" label="Limit" />
+                </FormSelect>
+              </FormGroup>
+              {draft.orderType === 'Limit' && (
+                <FormGroup label="Limit price" fieldId="limit-price" isRequired>
+                  <TextInput
+                    id="limit-price"
+                    type="number"
+                    value={draft.limitPrice}
+                    onChange={(_event, value) => onDraftChange({ ...draft, limitPrice: value })}
+                    aria-label="Limit price"
+                  />
+                </FormGroup>
+              )}
+              <FormGroup label="Time in force" fieldId="time-in-force" isRequired>
+                <FormSelect
+                  id="time-in-force"
+                  value={draft.timeInForce}
+                  onChange={(_event, value) =>
+                    onDraftChange({ ...draft, timeInForce: value as TradeDraft['timeInForce'] })
+                  }
+                >
+                  <FormSelectOption value="Day" label="Day" />
+                  <FormSelectOption value="Good till canceled" label="Good till canceled" />
+                </FormSelect>
+              </FormGroup>
+              <ActionGroup>
+                <Button variant="primary" type="submit">
+                  Stage mock order
+                </Button>
+                <Button variant="link" type="button" onClick={() => onDraftChange(initialTrade)}>
+                  Reset
+                </Button>
+              </ActionGroup>
+            </Form>
+          </CardBody>
+        </Card>
+        <Card>
+          <CardTitle>Order summary</CardTitle>
+          <CardBody>
+            <DescriptionList isCompact>
+              <DescriptionListGroup>
+                <DescriptionListTerm>Instrument</DescriptionListTerm>
+                <DescriptionListDescription>{selectedHolding?.name}</DescriptionListDescription>
+              </DescriptionListGroup>
+              <DescriptionListGroup>
+                <DescriptionListTerm>Last mock price</DescriptionListTerm>
+                <DescriptionListDescription>{formatCurrency(selectedHolding?.price ?? 0)}</DescriptionListDescription>
+              </DescriptionListGroup>
+              <DescriptionListGroup>
+                <DescriptionListTerm>Estimated value</DescriptionListTerm>
+                <DescriptionListDescription>{formatCurrency(estimatedValue)}</DescriptionListDescription>
+              </DescriptionListGroup>
+              <DescriptionListGroup>
+                <DescriptionListTerm>Execution</DescriptionListTerm>
+                <DescriptionListDescription>
+                  Mock-only {draft.orderType.toLowerCase()} {draft.side.toLowerCase()} order
+                </DescriptionListDescription>
+              </DescriptionListGroup>
+            </DescriptionList>
+          </CardBody>
+        </Card>
+      </section>
+    </main>
+  );
+}

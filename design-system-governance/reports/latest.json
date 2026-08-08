@@ -1,0 +1,1869 @@
+{
+  "designSystem": {
+    "name": "PatternFly",
+    "version": "6.6.0",
+    "packages": [
+      {
+        "name": "@patternfly/patternfly",
+        "version": "6.6.0",
+        "status": "PASS",
+        "source": "node_modules/@patternfly/patternfly/package.json"
+      },
+      {
+        "name": "@patternfly/react-charts",
+        "version": "8.6.0",
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-charts/package.json"
+      },
+      {
+        "name": "@patternfly/react-core",
+        "version": "6.6.0",
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-core/package.json"
+      },
+      {
+        "name": "@patternfly/react-icons",
+        "version": "6.6.0",
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-icons/package.json"
+      },
+      {
+        "name": "@patternfly/react-styles",
+        "version": "6.6.1",
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-styles/package.json"
+      },
+      {
+        "name": "@patternfly/react-table",
+        "version": "6.6.0",
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-table/package.json"
+      },
+      {
+        "name": "@patternfly/react-tokens",
+        "version": "6.6.0",
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-tokens/package.json"
+      }
+    ],
+    "sources": [
+      "package.json",
+      "package-lock.json",
+      "node_modules/@patternfly/*/package.json"
+    ]
+  },
+  "components": {
+    "used": {
+      "@patternfly/react-core": {
+        "components": [
+          "ActionGroup",
+          "Alert",
+          "AlertActionCloseButton",
+          "AlertGroup",
+          "Button",
+          "Card",
+          "CardBody",
+          "CardTitle",
+          "DataList",
+          "DataListCell",
+          "DataListItem",
+          "DataListItemCells",
+          "DataListItemRow",
+          "DescriptionList",
+          "DescriptionListDescription",
+          "DescriptionListGroup",
+          "DescriptionListTerm",
+          "Form",
+          "FormGroup",
+          "FormSelect",
+          "FormSelectOption",
+          "Label",
+          "Masthead",
+          "MastheadBrand",
+          "MastheadContent",
+          "MastheadMain",
+          "Nav",
+          "NavItem",
+          "NavList",
+          "NumberInput",
+          "Page",
+          "PageSection",
+          "PageSidebar",
+          "PageSidebarBody",
+          "SearchInput",
+          "TextInput",
+          "Title",
+          "Toolbar",
+          "ToolbarContent",
+          "ToolbarItem"
+        ],
+        "files": [
+          "src/App.tsx"
+        ]
+      },
+      "@patternfly/react-table": {
+        "components": [
+          "Table",
+          "Tbody",
+          "Td",
+          "Th",
+          "Thead",
+          "Tr"
+        ],
+        "files": [
+          "src/App.tsx"
+        ]
+      },
+      "@patternfly/react-charts/victory": {
+        "components": [
+          "Chart",
+          "ChartAxis",
+          "ChartDonut",
+          "ChartGroup",
+          "ChartLine",
+          "ChartThemeColor",
+          "ChartTooltip",
+          "ChartVoronoiContainer"
+        ],
+        "files": [
+          "src/App.tsx"
+        ]
+      },
+      "@patternfly/react-tokens": {
+        "components": [
+          "t_global_spacer_400"
+        ],
+        "files": [
+          "src/App.tsx"
+        ]
+      },
+      "@patternfly/react-icons/dist/esm/icons/bell-icon": {
+        "components": [
+          "BellIcon"
+        ],
+        "files": [
+          "src/App.tsx"
+        ]
+      },
+      "@patternfly/react-icons/dist/esm/icons/chart-line-icon": {
+        "components": [
+          "ChartLineIcon"
+        ],
+        "files": [
+          "src/App.tsx"
+        ]
+      },
+      "@patternfly/react-icons/dist/esm/icons/exchange-alt-icon": {
+        "components": [
+          "ExchangeAltIcon"
+        ],
+        "files": [
+          "src/App.tsx"
+        ]
+      },
+      "@patternfly/react-icons/dist/esm/icons/history-icon": {
+        "components": [
+          "HistoryIcon"
+        ],
+        "files": [
+          "src/App.tsx"
+        ]
+      },
+      "@patternfly/react-icons/dist/esm/icons/wallet-icon": {
+        "components": [
+          "WalletIcon"
+        ],
+        "files": [
+          "src/App.tsx"
+        ]
+      },
+      "@patternfly/react-core/dist/styles/base.css": {
+        "components": [],
+        "files": [
+          "src/main.tsx"
+        ]
+      }
+    },
+    "available": {
+      "@patternfly/react-core": {
+        "source": "node_modules/@patternfly/react-core/dist/esm/components",
+        "status": "PASS",
+        "components": [
+          "AboutModal",
+          "Accordion",
+          "ActionList",
+          "Alert",
+          "Avatar",
+          "BackToTop",
+          "Backdrop",
+          "BackgroundImage",
+          "Badge",
+          "Banner",
+          "Brand",
+          "Breadcrumb",
+          "Button",
+          "CalendarMonth",
+          "Card",
+          "Checkbox",
+          "ClipboardCopy",
+          "CodeBlock",
+          "Compass",
+          "Content",
+          "DataList",
+          "DatePicker",
+          "DescriptionList",
+          "Divider",
+          "Drawer",
+          "Dropdown",
+          "DualListSelector",
+          "EmptyState",
+          "ExpandableSection",
+          "FileUpload",
+          "Form",
+          "FormControl",
+          "FormSelect",
+          "HelperText",
+          "Hero",
+          "Hint",
+          "Icon",
+          "InputGroup",
+          "JumpLinks",
+          "Label",
+          "List",
+          "LoginPage",
+          "Masthead",
+          "Menu",
+          "MenuToggle",
+          "Modal",
+          "MultipleFileUpload",
+          "Nav",
+          "NotificationBadge",
+          "NotificationDrawer",
+          "NumberInput",
+          "OverflowMenu",
+          "Page",
+          "Pagination",
+          "Panel",
+          "Popover",
+          "Progress",
+          "ProgressStepper",
+          "Radio",
+          "SearchInput",
+          "Select",
+          "Sidebar",
+          "SimpleList",
+          "Skeleton",
+          "SkipToContent",
+          "Slider",
+          "Spinner",
+          "Switch",
+          "Tabs",
+          "TextArea",
+          "TextInput",
+          "TextInputGroup",
+          "TimePicker",
+          "Timestamp",
+          "Title",
+          "ToggleGroup",
+          "Toolbar",
+          "Tooltip",
+          "TreeView",
+          "Truncate",
+          "Wizard"
+        ]
+      },
+      "@patternfly/react-table": {
+        "source": "node_modules/@patternfly/react-table/dist/esm/components",
+        "status": "PASS",
+        "components": [
+          "Table"
+        ]
+      },
+      "@patternfly/react-charts/victory": {
+        "source": "node_modules/@patternfly/react-charts/dist/esm/victory/components",
+        "status": "PASS",
+        "components": [
+          "Chart",
+          "ChartArea",
+          "ChartAxis",
+          "ChartBar",
+          "ChartBoxPlot",
+          "ChartBullet",
+          "ChartContainer",
+          "ChartCursorContainer",
+          "ChartCursorTooltip",
+          "ChartDonut",
+          "ChartDonutUtilization",
+          "ChartGroup",
+          "ChartLabel",
+          "ChartLegend",
+          "ChartLegendTooltip",
+          "ChartLine",
+          "ChartPie",
+          "ChartPoint",
+          "ChartScatter",
+          "ChartStack",
+          "ChartTheme",
+          "ChartThreshold",
+          "ChartTooltip",
+          "ChartUtils",
+          "ChartVoronoiContainer"
+        ]
+      }
+    },
+    "propMetadata": {
+      "ActionGroup": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-core/dist/esm/components/Form/ActionGroup.d.ts",
+        "propsDerived": true,
+        "propCount": 2,
+        "sampleProps": [
+          "children",
+          "className"
+        ],
+        "variantLikeProps": {}
+      },
+      "Alert": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-core/dist/esm/components/Alert/Alert.d.ts",
+        "propsDerived": true,
+        "propCount": 22,
+        "sampleProps": [
+          "actionClose",
+          "actionLinks",
+          "children",
+          "className",
+          "component",
+          "customIcon",
+          "id",
+          "isExpandable",
+          "isInline",
+          "isLiveRegion",
+          "isPlain",
+          "onTimeout",
+          "ouiaId",
+          "ouiaSafe",
+          "timeout",
+          "timeoutAnimation",
+          "title",
+          "toggleAriaLabel",
+          "tooltipPosition",
+          "truncateTitle"
+        ],
+        "variantLikeProps": {
+          "tooltipPosition": [
+            "auto",
+            "top",
+            "bottom",
+            "left",
+            "right",
+            "top-start",
+            "top-end",
+            "bottom-start",
+            "bottom-end",
+            "left-start",
+            "left-end",
+            "right-start",
+            "right-end"
+          ],
+          "variant": [
+            "success",
+            "danger",
+            "warning",
+            "info",
+            "custom"
+          ]
+        }
+      },
+      "AlertActionCloseButton": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-core/dist/esm/components/Alert/AlertActionCloseButton.d.ts",
+        "propsDerived": true,
+        "propCount": 4,
+        "sampleProps": [
+          "aria-label",
+          "className",
+          "onClose",
+          "variantLabel"
+        ],
+        "variantLikeProps": {}
+      },
+      "AlertGroup": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-core/dist/esm/components/Alert/AlertGroup.d.ts",
+        "propsDerived": true,
+        "propCount": 9,
+        "sampleProps": [
+          "appendTo",
+          "aria-label",
+          "children",
+          "className",
+          "hasAnimations",
+          "isLiveRegion",
+          "isToast",
+          "onOverflowClick",
+          "overflowMessage"
+        ],
+        "variantLikeProps": {}
+      },
+      "Button": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-core/dist/esm/components/Button/Button.d.ts",
+        "propsDerived": true,
+        "propCount": 38,
+        "sampleProps": [
+          "aria-label",
+          "children",
+          "className",
+          "component",
+          "count",
+          "countOptions",
+          "hamburgerVariant",
+          "hasNoPadding",
+          "icon",
+          "iconPosition",
+          "innerRef",
+          "inoperableEvents",
+          "isAriaDisabled",
+          "isBlock",
+          "isCircle",
+          "isClicked",
+          "isDanger",
+          "isDisabled",
+          "isDocked",
+          "isExpanded"
+        ],
+        "variantLikeProps": {
+          "size": [
+            "default",
+            "sm",
+            "lg"
+          ],
+          "type": [
+            "button",
+            "submit",
+            "reset"
+          ],
+          "variant": [
+            "primary",
+            "secondary",
+            "tertiary",
+            "danger",
+            "warning",
+            "link",
+            "plain",
+            "control",
+            "stateful"
+          ],
+          "iconPosition": [
+            "start",
+            "end",
+            "left",
+            "right"
+          ],
+          "hamburgerVariant": [
+            "expand",
+            "collapse"
+          ]
+        }
+      },
+      "Card": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-core/dist/esm/components/Card/Card.d.ts",
+        "propsDerived": true,
+        "propCount": 20,
+        "sampleProps": [
+          "cardId",
+          "children",
+          "className",
+          "component",
+          "id",
+          "innerRef",
+          "isClickable",
+          "isClicked",
+          "isCompact",
+          "isDisabled",
+          "isExpanded",
+          "isFullHeight",
+          "isGlass",
+          "isLarge",
+          "isPlain",
+          "isSelectable",
+          "isSelected",
+          "ouiaId",
+          "ouiaSafe",
+          "variant"
+        ],
+        "variantLikeProps": {
+          "variant": [
+            "default",
+            "secondary"
+          ]
+        }
+      },
+      "CardBody": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-core/dist/esm/components/Card/CardBody.d.ts",
+        "propsDerived": true,
+        "propCount": 4,
+        "sampleProps": [
+          "children",
+          "className",
+          "component",
+          "isFilled"
+        ],
+        "variantLikeProps": {}
+      },
+      "CardTitle": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-core/dist/esm/components/Card/CardTitle.d.ts",
+        "propsDerived": true,
+        "propCount": 4,
+        "sampleProps": [
+          "children",
+          "className",
+          "component",
+          "subtitle"
+        ],
+        "variantLikeProps": {}
+      },
+      "DataList": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-core/dist/esm/components/DataList/DataList.d.ts",
+        "propsDerived": true,
+        "propCount": 14,
+        "sampleProps": [
+          "aria-label",
+          "children",
+          "className",
+          "gridBreakpoint",
+          "innerRef",
+          "isCompact",
+          "isNoPlainOnGlass",
+          "isPlain",
+          "isSelectable",
+          "onSelectDataListItem",
+          "onSelectableRowChange",
+          "selectedDataListItemId",
+          "updateSelectedDataListItem",
+          "wrapModifier"
+        ],
+        "variantLikeProps": {}
+      },
+      "DataListCell": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-core/dist/esm/components/DataList/DataListCell.d.ts",
+        "propsDerived": true,
+        "propCount": 7,
+        "sampleProps": [
+          "alignRight",
+          "children",
+          "className",
+          "isFilled",
+          "isIcon",
+          "width",
+          "wrapModifier"
+        ],
+        "variantLikeProps": {}
+      },
+      "DataListItem": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-core/dist/esm/components/DataList/DataListItem.d.ts",
+        "propsDerived": true,
+        "propCount": 7,
+        "sampleProps": [
+          "aria-labelledby",
+          "children",
+          "className",
+          "id",
+          "isExpanded",
+          "rowid",
+          "selectableInputAriaLabel"
+        ],
+        "variantLikeProps": {}
+      },
+      "DataListItemCells": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-core/dist/esm/components/DataList/DataListItemCells.d.ts",
+        "propsDerived": true,
+        "propCount": 3,
+        "sampleProps": [
+          "className",
+          "dataListCells",
+          "rowid"
+        ],
+        "variantLikeProps": {}
+      },
+      "DataListItemRow": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-core/dist/esm/components/DataList/DataListItemRow.d.ts",
+        "propsDerived": true,
+        "propCount": 4,
+        "sampleProps": [
+          "children",
+          "className",
+          "rowid",
+          "wrapModifier"
+        ],
+        "variantLikeProps": {}
+      },
+      "DescriptionList": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-core/dist/esm/components/DescriptionList/DescriptionList.d.ts",
+        "propsDerived": true,
+        "propCount": 16,
+        "sampleProps": [
+          "2xl",
+          "children",
+          "className",
+          "default",
+          "displaySize",
+          "isAutoColumnWidths",
+          "isAutoFit",
+          "isCompact",
+          "isFillColumns",
+          "isFluid",
+          "isHorizontal",
+          "isInlineGrid",
+          "lg",
+          "md",
+          "termWidth",
+          "xl"
+        ],
+        "variantLikeProps": {
+          "displaySize": [
+            "default",
+            "lg",
+            "2xl"
+          ]
+        }
+      },
+      "DescriptionListDescription": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-core/dist/esm/components/DescriptionList/DescriptionListDescription.d.ts",
+        "propsDerived": true,
+        "propCount": 2,
+        "sampleProps": [
+          "children",
+          "className"
+        ],
+        "variantLikeProps": {}
+      },
+      "DescriptionListGroup": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-core/dist/esm/components/DescriptionList/DescriptionListGroup.d.ts",
+        "propsDerived": true,
+        "propCount": 2,
+        "sampleProps": [
+          "children",
+          "className"
+        ],
+        "variantLikeProps": {}
+      },
+      "DescriptionListTerm": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-core/dist/esm/components/DescriptionList/DescriptionListTerm.d.ts",
+        "propsDerived": true,
+        "propCount": 3,
+        "sampleProps": [
+          "children",
+          "className",
+          "icon"
+        ],
+        "variantLikeProps": {}
+      },
+      "Form": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-core/dist/esm/components/Form/Form.d.ts",
+        "propsDerived": true,
+        "propCount": 6,
+        "sampleProps": [
+          "children",
+          "className",
+          "innerRef",
+          "isHorizontal",
+          "isWidthLimited",
+          "maxWidth"
+        ],
+        "variantLikeProps": {}
+      },
+      "FormGroup": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-core/dist/esm/components/Form/FormGroup.d.ts",
+        "propsDerived": true,
+        "propCount": 11,
+        "sampleProps": [
+          "children",
+          "className",
+          "fieldId",
+          "hasNoPaddingTop",
+          "isInline",
+          "isRequired",
+          "isStack",
+          "label",
+          "labelHelp",
+          "labelInfo",
+          "role"
+        ],
+        "variantLikeProps": {}
+      },
+      "FormSelect": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-core/dist/esm/components/FormSelect/FormSelect.d.ts",
+        "propsDerived": true,
+        "propCount": 13,
+        "sampleProps": [
+          "aria-label",
+          "children",
+          "className",
+          "handleChange",
+          "isDisabled",
+          "isRequired",
+          "onBlur",
+          "onChange",
+          "onFocus",
+          "ouiaId",
+          "ouiaSafe",
+          "validated",
+          "value"
+        ],
+        "variantLikeProps": {
+          "validated": [
+            "success",
+            "warning",
+            "error",
+            "default"
+          ]
+        }
+      },
+      "FormSelectOption": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-core/dist/esm/components/FormSelect/FormSelectOption.d.ts",
+        "propsDerived": true,
+        "propCount": 5,
+        "sampleProps": [
+          "className",
+          "isDisabled",
+          "isPlaceholder",
+          "label",
+          "value"
+        ],
+        "variantLikeProps": {}
+      },
+      "Label": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-core/dist/esm/components/Label/Label.d.ts",
+        "propsDerived": true,
+        "propCount": 21,
+        "sampleProps": [
+          "children",
+          "className",
+          "closeBtn",
+          "closeBtnAriaLabel",
+          "closeBtnProps",
+          "color",
+          "editableProps",
+          "href",
+          "icon",
+          "isClickable",
+          "isCompact",
+          "isDisabled",
+          "isEditable",
+          "onClick",
+          "onClose",
+          "onEditCancel",
+          "onEditComplete",
+          "status",
+          "textMaxWidth",
+          "tooltipPosition"
+        ],
+        "variantLikeProps": {
+          "color": [
+            "blue",
+            "teal",
+            "green",
+            "orange",
+            "purple",
+            "red",
+            "orangered",
+            "grey",
+            "yellow"
+          ],
+          "variant": [
+            "outline",
+            "filled",
+            "overflow",
+            "add"
+          ],
+          "tooltipPosition": [
+            "auto",
+            "top",
+            "bottom",
+            "left",
+            "right",
+            "top-start",
+            "top-end",
+            "bottom-start",
+            "bottom-end",
+            "left-start",
+            "left-end",
+            "right-start",
+            "right-end"
+          ]
+        }
+      },
+      "Masthead": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-core/dist/esm/components/Masthead/Masthead.d.ts",
+        "propsDerived": true,
+        "propCount": 3,
+        "sampleProps": [
+          "children",
+          "className",
+          "variant"
+        ],
+        "variantLikeProps": {
+          "variant": [
+            "default",
+            "docked"
+          ]
+        }
+      },
+      "MastheadBrand": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-core/dist/esm/components/Masthead/MastheadBrand.d.ts",
+        "propsDerived": true,
+        "propCount": 2,
+        "sampleProps": [
+          "children",
+          "className"
+        ],
+        "variantLikeProps": {}
+      },
+      "MastheadContent": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-core/dist/esm/components/Masthead/MastheadContent.d.ts",
+        "propsDerived": true,
+        "propCount": 2,
+        "sampleProps": [
+          "children",
+          "className"
+        ],
+        "variantLikeProps": {}
+      },
+      "MastheadMain": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-core/dist/esm/components/Masthead/MastheadMain.d.ts",
+        "propsDerived": true,
+        "propCount": 2,
+        "sampleProps": [
+          "children",
+          "className"
+        ],
+        "variantLikeProps": {}
+      },
+      "Nav": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-core/dist/esm/components/Nav/Nav.d.ts",
+        "propsDerived": true,
+        "propCount": 15,
+        "sampleProps": [
+          "aria-label",
+          "children",
+          "className",
+          "flyoutRef",
+          "isHorizontal",
+          "isScrollable",
+          "isTextExpanded",
+          "navRef",
+          "onSelect",
+          "onToggle",
+          "ouiaId",
+          "ouiaSafe",
+          "setFlyoutRef",
+          "updateIsScrollable",
+          "variant"
+        ],
+        "variantLikeProps": {
+          "variant": [
+            "default",
+            "horizontal",
+            "horizontal-subnav",
+            "docked"
+          ]
+        }
+      },
+      "NavItem": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-core/dist/esm/components/Nav/NavItem.d.ts",
+        "propsDerived": true,
+        "propCount": 18,
+        "sampleProps": [
+          "anchorRef",
+          "children",
+          "className",
+          "component",
+          "flyout",
+          "groupId",
+          "icon",
+          "innerRef",
+          "isActive",
+          "itemId",
+          "onClick",
+          "onShowFlyout",
+          "ouiaId",
+          "ouiaSafe",
+          "preventDefault",
+          "styleChildren",
+          "to",
+          "zIndex"
+        ],
+        "variantLikeProps": {}
+      },
+      "NavList": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-core/dist/esm/components/Nav/NavList.d.ts",
+        "propsDerived": true,
+        "propCount": 10,
+        "sampleProps": [
+          "backScrollAriaLabel",
+          "children",
+          "className",
+          "context",
+          "forwardScrollAriaLabel",
+          "handleScrollButtons",
+          "navList",
+          "observer",
+          "scrollBack",
+          "scrollForward"
+        ],
+        "variantLikeProps": {}
+      },
+      "NumberInput": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-core/dist/esm/components/NumberInput/NumberInput.d.ts",
+        "propsDerived": true,
+        "propCount": 20,
+        "sampleProps": [
+          "className",
+          "inputAriaLabel",
+          "inputName",
+          "inputProps",
+          "isDisabled",
+          "max",
+          "min",
+          "minusBtnAriaLabel",
+          "minusBtnProps",
+          "onBlur",
+          "onChange",
+          "onMinus",
+          "onPlus",
+          "plusBtnAriaLabel",
+          "plusBtnProps",
+          "unit",
+          "unitPosition",
+          "validated",
+          "value",
+          "widthChars"
+        ],
+        "variantLikeProps": {
+          "validated": [
+            "default",
+            "error",
+            "warning",
+            "success"
+          ],
+          "unitPosition": [
+            "before",
+            "after"
+          ]
+        }
+      },
+      "Page": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-core/dist/esm/components/Page/Page.d.ts",
+        "propsDerived": true,
+        "propCount": 51,
+        "sampleProps": [
+          "additionalGroupedContent",
+          "banner",
+          "breadcrumb",
+          "breadcrumbProps",
+          "children",
+          "className",
+          "defaultManagedSidebarIsOpen",
+          "desktopIsSidebarOpen",
+          "dockContent",
+          "drawerDefaultSize",
+          "drawerMaxSize",
+          "drawerMinSize",
+          "getBreakpoint",
+          "getVerticalBreakpoint",
+          "getWindowWidth",
+          "groupProps",
+          "handleMainClick",
+          "handleResize",
+          "height",
+          "horizontalSubnav"
+        ],
+        "variantLikeProps": {
+          "variant": [
+            "default",
+            "docked"
+          ]
+        }
+      },
+      "PageSection": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-core/dist/esm/components/Page/PageSection.d.ts",
+        "propsDerived": true,
+        "propCount": 17,
+        "sampleProps": [
+          "aria-label",
+          "children",
+          "className",
+          "component",
+          "hasBodyWrapper",
+          "hasOverflowScroll",
+          "hasShadowBottom",
+          "hasShadowTop",
+          "isCenterAligned",
+          "isFilled",
+          "isNoPlainOnGlass",
+          "isPlain",
+          "isStickyStuck",
+          "isWidthLimited",
+          "stickyBase",
+          "type",
+          "variant"
+        ],
+        "variantLikeProps": {
+          "variant": [
+            "default",
+            "secondary"
+          ],
+          "type": [
+            "default",
+            "subnav",
+            "breadcrumb",
+            "tabs",
+            "wizard"
+          ]
+        }
+      },
+      "PageSidebar": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-core/dist/esm/components/Page/PageSidebar.d.ts",
+        "propsDerived": true,
+        "propCount": 5,
+        "sampleProps": [
+          "children",
+          "className",
+          "id",
+          "isManagedSidebar",
+          "isSidebarOpen"
+        ],
+        "variantLikeProps": {}
+      },
+      "PageSidebarBody": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-core/dist/esm/components/Page/PageSidebarBody.d.ts",
+        "propsDerived": true,
+        "propCount": 5,
+        "sampleProps": [
+          "children",
+          "className",
+          "isContextSelector",
+          "isFilled",
+          "usePageInsets"
+        ],
+        "variantLikeProps": {}
+      },
+      "SearchInput": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-core/dist/esm/components/SearchInput/SearchInput.d.ts",
+        "propsDerived": true,
+        "propCount": 39,
+        "sampleProps": [
+          "advancedSearchDelimiter",
+          "appendTo",
+          "areUtilitiesDisplayed",
+          "aria-label",
+          "attr",
+          "attributes",
+          "className",
+          "display",
+          "expandableInput",
+          "formAdditionalItems",
+          "hasAnimations",
+          "hasWordsAttrLabel",
+          "hint",
+          "innerRef",
+          "inputProps",
+          "isAdvancedSearchOpen",
+          "isDisabled",
+          "isExpanded",
+          "isNextNavigationButtonDisabled",
+          "isPreviousNavigationButtonDisabled"
+        ],
+        "variantLikeProps": {}
+      },
+      "TextInput": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-core/dist/esm/components/TextInput/TextInput.d.ts",
+        "propsDerived": true,
+        "propCount": 26,
+        "sampleProps": [
+          "aria-label",
+          "ariaControls",
+          "className",
+          "customIcon",
+          "expandedProps",
+          "handleChange",
+          "handleResize",
+          "innerRef",
+          "inputRef",
+          "isDisabled",
+          "isExpanded",
+          "isLeftTruncated",
+          "isRequired",
+          "isStartTruncated",
+          "observer",
+          "onBlur",
+          "onChange",
+          "onFocus",
+          "ouiaId",
+          "ouiaSafe"
+        ],
+        "variantLikeProps": {
+          "readOnlyVariant": [
+            "plain",
+            "default"
+          ],
+          "validated": [
+            "success",
+            "warning",
+            "error",
+            "default"
+          ],
+          "type": [
+            "text",
+            "date",
+            "datetime-local",
+            "email",
+            "month",
+            "number",
+            "password",
+            "search",
+            "tel",
+            "time",
+            "url"
+          ]
+        }
+      },
+      "Title": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-core/dist/esm/components/Title/Title.d.ts",
+        "propsDerived": true,
+        "propCount": 6,
+        "sampleProps": [
+          "children",
+          "className",
+          "headingLevel",
+          "ouiaId",
+          "ouiaSafe",
+          "size"
+        ],
+        "variantLikeProps": {}
+      },
+      "Toolbar": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-core/dist/esm/components/Toolbar/Toolbar.d.ts",
+        "propsDerived": true,
+        "propCount": 30,
+        "sampleProps": [
+          "children",
+          "className",
+          "clearAllFilters",
+          "clearFiltersButtonText",
+          "closeExpandableContent",
+          "collapseListedFiltersBreakpoint",
+          "colorVariant",
+          "customLabelGroupContent",
+          "filterInfo",
+          "getNumberOfFilters",
+          "hasNoPadding",
+          "id",
+          "isExpanded",
+          "isFullHeight",
+          "isManagedToggleExpanded",
+          "isStatic",
+          "isSticky",
+          "isStickyBase",
+          "isStickyStuck",
+          "isToggleManaged"
+        ],
+        "variantLikeProps": {
+          "colorVariant": [
+            "default",
+            "no-background",
+            "primary",
+            "secondary"
+          ]
+        }
+      },
+      "ToolbarContent": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-core/dist/esm/components/Toolbar/ToolbarContent.d.ts",
+        "propsDerived": true,
+        "propCount": 8,
+        "sampleProps": [
+          "alignItems",
+          "children",
+          "className",
+          "clearAllFilters",
+          "clearFiltersButtonText",
+          "isExpanded",
+          "showClearFiltersButton",
+          "toolbarId"
+        ],
+        "variantLikeProps": {}
+      },
+      "ToolbarItem": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-core/dist/esm/components/Toolbar/ToolbarItem.d.ts",
+        "propsDerived": true,
+        "propCount": 8,
+        "sampleProps": [
+          "alignItems",
+          "alignSelf",
+          "children",
+          "className",
+          "id",
+          "isAllExpanded",
+          "isOverflowContainer",
+          "variant"
+        ],
+        "variantLikeProps": {
+          "variant": [
+            "pagination",
+            "label",
+            "label-group",
+            "separator",
+            "expand-all"
+          ]
+        }
+      },
+      "Table": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-table/dist/esm/components/Table/Table.d.ts",
+        "propsDerived": true,
+        "propCount": 29,
+        "sampleProps": [
+          "aria-label",
+          "borders",
+          "children",
+          "className",
+          "component",
+          "gridBreakPoint",
+          "hasAnimations",
+          "hasNoInset",
+          "innerRef",
+          "isExpandable",
+          "isNested",
+          "isNoPlainOnGlass",
+          "isPlain",
+          "isStickyHeader",
+          "isStickyHeaderBase",
+          "isStickyHeaderStuck",
+          "isStriped",
+          "isTreeTable",
+          "modifier",
+          "nestedHeaderColumnSpans"
+        ],
+        "variantLikeProps": {
+          "variant": [
+            "compact"
+          ]
+        }
+      },
+      "Tbody": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-table/dist/esm/components/Table/Tbody.d.ts",
+        "propsDerived": true,
+        "propCount": 6,
+        "sampleProps": [
+          "children",
+          "className",
+          "innerRef",
+          "isEvenStriped",
+          "isExpanded",
+          "isOddStriped"
+        ],
+        "variantLikeProps": {}
+      },
+      "Td": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-table/dist/esm/components/Table/Td.d.ts",
+        "propsDerived": true,
+        "propCount": 19,
+        "sampleProps": [
+          "actions",
+          "compoundExpand",
+          "dataLabel",
+          "draggableRow",
+          "expand",
+          "favorites",
+          "hasAction",
+          "hasLeftBorder",
+          "hasRightBorder",
+          "isActionCell",
+          "isStickyColumn",
+          "noPadding",
+          "onMouseEnter",
+          "select",
+          "stickyLeftOffset",
+          "stickyMinWidth",
+          "stickyRightOffset",
+          "tooltip",
+          "treeRow"
+        ],
+        "variantLikeProps": {}
+      },
+      "Th": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-table/dist/esm/components/Table/Th.d.ts",
+        "propsDerived": true,
+        "propCount": 19,
+        "sampleProps": [
+          "additionalContent",
+          "aria-label",
+          "dataLabel",
+          "expand",
+          "hasLeftBorder",
+          "hasRightBorder",
+          "info",
+          "isStickyColumn",
+          "isSubheader",
+          "onMouseEnter",
+          "scope",
+          "screenReaderText",
+          "select",
+          "sort",
+          "stickyLeftOffset",
+          "stickyMinWidth",
+          "stickyRightOffset",
+          "tooltip",
+          "tooltipProps"
+        ],
+        "variantLikeProps": {}
+      },
+      "Thead": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-table/dist/esm/components/Table/Thead.d.ts",
+        "propsDerived": true,
+        "propCount": 5,
+        "sampleProps": [
+          "children",
+          "className",
+          "hasNestedHeader",
+          "innerRef",
+          "noWrap"
+        ],
+        "variantLikeProps": {}
+      },
+      "Tr": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-table/dist/esm/components/Table/Tr.d.ts",
+        "propsDerived": true,
+        "propCount": 17,
+        "sampleProps": [
+          "children",
+          "className",
+          "innerRef",
+          "isBorderRow",
+          "isClickable",
+          "isContentExpanded",
+          "isControlRow",
+          "isEditable",
+          "isExpanded",
+          "isHidden",
+          "isRowSelected",
+          "isSelectable",
+          "isStriped",
+          "onRowClick",
+          "ouiaId",
+          "ouiaSafe",
+          "resetOffset"
+        ],
+        "variantLikeProps": {}
+      },
+      "Chart": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-charts/dist/esm/victory/components/Chart/Chart.d.ts",
+        "propsDerived": true,
+        "propCount": 36,
+        "sampleProps": [
+          "animate",
+          "ariaDesc",
+          "ariaTitle",
+          "backgroundComponent",
+          "children",
+          "containerComponent",
+          "defaultAxes",
+          "defaultPolarAxes",
+          "domain",
+          "domainPadding",
+          "endAngle",
+          "eventKey",
+          "events",
+          "externalEventMutations",
+          "groupComponent",
+          "hasPatterns",
+          "height",
+          "horizontal",
+          "innerRadius",
+          "legendAllowWrap"
+        ],
+        "variantLikeProps": {
+          "legendOrientation": [
+            "horizontal",
+            "vertical"
+          ],
+          "legendPosition": [
+            "bottom",
+            "bottom-left",
+            "right"
+          ]
+        }
+      },
+      "ChartAxis": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-charts/dist/esm/victory/components/ChartAxis/ChartAxis.d.ts",
+        "propsDerived": true,
+        "propCount": 34,
+        "sampleProps": [
+          "animate",
+          "axisComponent",
+          "axisLabelComponent",
+          "axisValue",
+          "containerComponent",
+          "crossAxis",
+          "dependentAxis",
+          "domain",
+          "domainPadding",
+          "events",
+          "externalEventMutations",
+          "fixAxisLabelHeight",
+          "fixLabelOverlap",
+          "gridComponent",
+          "groupComponent",
+          "height",
+          "invertAxis",
+          "label",
+          "name",
+          "offsetX"
+        ],
+        "variantLikeProps": {}
+      },
+      "ChartDonut": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-charts/dist/esm/victory/components/ChartDonut/ChartDonut.d.ts",
+        "propsDerived": true,
+        "propCount": 50,
+        "sampleProps": [
+          "allowTooltip",
+          "animate",
+          "ariaDesc",
+          "ariaTitle",
+          "capHeight",
+          "categories",
+          "colorScale",
+          "constrainToVisibleArea",
+          "containerComponent",
+          "cornerRadius",
+          "data",
+          "dataComponent",
+          "endAngle",
+          "eventKey",
+          "events",
+          "externalEventMutations",
+          "groupComponent",
+          "hasPatterns",
+          "height",
+          "innerRadius"
+        ],
+        "variantLikeProps": {
+          "legendOrientation": [
+            "horizontal",
+            "vertical"
+          ],
+          "legendPosition": [
+            "bottom",
+            "right"
+          ],
+          "subTitlePosition": [
+            "bottom",
+            "center",
+            "right"
+          ]
+        }
+      },
+      "ChartGroup": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-charts/dist/esm/victory/components/ChartGroup/ChartGroup.d.ts",
+        "propsDerived": true,
+        "propCount": 38,
+        "sampleProps": [
+          "animate",
+          "ariaDesc",
+          "ariaTitle",
+          "categories",
+          "children",
+          "color",
+          "colorScale",
+          "containerComponent",
+          "data",
+          "domain",
+          "domainPadding",
+          "eventKey",
+          "events",
+          "externalEventMutations",
+          "groupComponent",
+          "hasPatterns",
+          "height",
+          "horizontal",
+          "labelComponent",
+          "labels"
+        ],
+        "variantLikeProps": {}
+      },
+      "ChartLine": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-charts/dist/esm/victory/components/ChartLine/ChartLine.d.ts",
+        "propsDerived": true,
+        "propCount": 32,
+        "sampleProps": [
+          "animate",
+          "categories",
+          "containerComponent",
+          "data",
+          "dataComponent",
+          "domain",
+          "domainPadding",
+          "eventKey",
+          "events",
+          "externalEventMutations",
+          "groupComponent",
+          "height",
+          "horizontal",
+          "interpolation",
+          "labelComponent",
+          "labels",
+          "name",
+          "origin",
+          "padding",
+          "polar"
+        ],
+        "variantLikeProps": {}
+      },
+      "ChartThemeColor": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-charts/dist/esm/victory/components/ChartTheme/ChartThemeColor.d.ts",
+        "propsDerived": true,
+        "propCount": 12,
+        "sampleProps": [
+          "blue",
+          "default",
+          "gray",
+          "green",
+          "multi",
+          "multiOrdered",
+          "multiUnordered",
+          "orange",
+          "purple",
+          "skeleton",
+          "teal",
+          "yellow"
+        ],
+        "variantLikeProps": {}
+      },
+      "ChartTooltip": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-charts/dist/esm/victory/components/ChartTooltip/ChartTooltip.d.ts",
+        "propsDerived": true,
+        "propCount": 31,
+        "sampleProps": [
+          "activateData",
+          "active",
+          "angle",
+          "constrainToVisibleArea",
+          "cornerRadius",
+          "data",
+          "datum",
+          "dx",
+          "dy",
+          "flyoutComponent",
+          "flyoutHeight",
+          "flyoutStyle",
+          "flyoutWidth",
+          "groupComponent",
+          "height",
+          "horizontal",
+          "index",
+          "labelComponent",
+          "labelTextAnchor",
+          "orientation"
+        ],
+        "variantLikeProps": {}
+      },
+      "ChartVoronoiContainer": {
+        "status": "PASS",
+        "source": "node_modules/@patternfly/react-charts/dist/esm/victory/components/ChartVoronoiContainer/ChartVoronoiContainer.d.ts",
+        "propsDerived": true,
+        "propCount": 30,
+        "sampleProps": [
+          "activateData",
+          "activateLabels",
+          "children",
+          "className",
+          "constrainToVisibleArea",
+          "containerId",
+          "desc",
+          "disable",
+          "events",
+          "height",
+          "labelComponent",
+          "labels",
+          "mouseFollowTooltips",
+          "name",
+          "onActivated",
+          "onDeactivated",
+          "origin",
+          "polar",
+          "portalComponent",
+          "portalZIndex"
+        ],
+        "variantLikeProps": {}
+      },
+      "BellIcon": {
+        "status": "UNKNOWN",
+        "source": "node_modules/@patternfly/react-icons/dist/esm/icons/bell-icon.d.ts",
+        "propsDerived": false,
+        "propCount": 0,
+        "sampleProps": [],
+        "variantLikeProps": {}
+      },
+      "ChartLineIcon": {
+        "status": "UNKNOWN",
+        "source": "node_modules/@patternfly/react-icons/dist/esm/icons/chart-line-icon.d.ts",
+        "propsDerived": false,
+        "propCount": 0,
+        "sampleProps": [],
+        "variantLikeProps": {}
+      },
+      "ExchangeAltIcon": {
+        "status": "UNKNOWN",
+        "source": "node_modules/@patternfly/react-icons/dist/esm/icons/exchange-alt-icon.d.ts",
+        "propsDerived": false,
+        "propCount": 0,
+        "sampleProps": [],
+        "variantLikeProps": {}
+      },
+      "HistoryIcon": {
+        "status": "UNKNOWN",
+        "source": "node_modules/@patternfly/react-icons/dist/esm/icons/history-icon.d.ts",
+        "propsDerived": false,
+        "propCount": 0,
+        "sampleProps": [],
+        "variantLikeProps": {}
+      },
+      "WalletIcon": {
+        "status": "UNKNOWN",
+        "source": "node_modules/@patternfly/react-icons/dist/esm/icons/wallet-icon.d.ts",
+        "propsDerived": false,
+        "propCount": 0,
+        "sampleProps": [],
+        "variantLikeProps": {}
+      }
+    },
+    "localApplicationComponents": [
+      {
+        "name": "App",
+        "file": "src/App.tsx"
+      },
+      {
+        "name": "PortfolioOverview",
+        "file": "src/App.tsx"
+      },
+      {
+        "name": "HoldingsScreen",
+        "file": "src/App.tsx"
+      },
+      {
+        "name": "ActivityScreen",
+        "file": "src/App.tsx"
+      },
+      {
+        "name": "TradeTicket",
+        "file": "src/App.tsx"
+      }
+    ],
+    "patternflyImportFiles": [
+      "src/App.tsx",
+      "src/main.tsx"
+    ],
+    "sources": [
+      "src/**/*.{ts,tsx}",
+      "node_modules/@patternfly/react-core/dist/esm/components",
+      "node_modules/@patternfly/react-table/dist/esm/components",
+      "node_modules/@patternfly/react-charts/dist/esm/victory/components"
+    ]
+  },
+  "tokens": {
+    "available": {
+      "reactTokens": {
+        "source": "node_modules/@patternfly/react-tokens/dist/esm",
+        "status": "PASS",
+        "count": 6620,
+        "sample": [
+          "chart_area_Opacity",
+          "chart_area_data_Fill",
+          "chart_area_stroke_Width",
+          "chart_axis_axis_Fill",
+          "chart_axis_axis_label_Padding",
+          "chart_axis_axis_label_stroke_Color",
+          "chart_axis_axis_stroke_Color",
+          "chart_axis_axis_stroke_Width",
+          "chart_axis_grid_Fill",
+          "chart_axis_grid_PointerEvents",
+          "chart_axis_grid_stroke_Color",
+          "chart_axis_tick_Fill",
+          "chart_axis_tick_Size",
+          "chart_axis_tick_Width",
+          "chart_axis_tick_label_Fill",
+          "chart_axis_tick_stroke_Color",
+          "chart_bar_Width",
+          "chart_bar_data_Fill",
+          "chart_bar_data_Padding",
+          "chart_bar_data_stroke",
+          "chart_bar_data_stroke_Width",
+          "chart_boxplot_box_Width",
+          "chart_boxplot_lower_quartile_Fill",
+          "chart_boxplot_lower_quartile_Padding",
+          "chart_boxplot_max_Padding"
+        ]
+      },
+      "cssVariables": {
+        "source": "node_modules/@patternfly/patternfly/**/*.css",
+        "status": "PASS",
+        "count": 6838,
+        "sample": [
+          "--pf-t--chart--color--black--100",
+          "--pf-t--chart--color--black--200",
+          "--pf-t--chart--color--black--300",
+          "--pf-t--chart--color--black--400",
+          "--pf-t--chart--color--black--500",
+          "--pf-t--chart--color--blue--100",
+          "--pf-t--chart--color--blue--200",
+          "--pf-t--chart--color--blue--300",
+          "--pf-t--chart--color--blue--400",
+          "--pf-t--chart--color--blue--500",
+          "--pf-t--chart--color--green--100",
+          "--pf-t--chart--color--green--200",
+          "--pf-t--chart--color--green--300",
+          "--pf-t--chart--color--green--400",
+          "--pf-t--chart--color--green--500",
+          "--pf-t--chart--color--orange--100",
+          "--pf-t--chart--color--orange--200",
+          "--pf-t--chart--color--orange--300",
+          "--pf-t--chart--color--orange--400",
+          "--pf-t--chart--color--orange--500",
+          "--pf-t--chart--color--purple--100",
+          "--pf-t--chart--color--purple--200",
+          "--pf-t--chart--color--purple--300",
+          "--pf-t--chart--color--purple--400",
+          "--pf-t--chart--color--purple--500"
+        ]
+      }
+    },
+    "used": [
+      "--pf-t--global--font--line-height--heading",
+      "--pf-t--global--font--size--body--sm",
+      "--pf-t--global--font--size--heading--2xl",
+      "--pf-t--global--font--weight--body--bold",
+      "--pf-t--global--font--weight--heading--bold",
+      "--pf-t--global--spacer--100",
+      "--pf-t--global--spacer--200",
+      "--pf-t--global--spacer--300",
+      "--pf-t--global--spacer--400",
+      "--pf-t--global--text--color--subtle"
+    ],
+    "sources": [
+      "node_modules/@patternfly/react-tokens/dist/esm",
+      "node_modules/@patternfly/patternfly/**/*.css",
+      "src/**/*.{ts,tsx,css}"
+    ]
+  },
+  "rules": {
+    "resultTypes": [
+      "PASS",
+      "FIXABLE",
+      "EXCEPTION_REQUIRED",
+      "UNKNOWN"
+    ],
+    "deterministic": {
+      "patternflyPackageVersionsInstalled": {
+        "classification": "PASS",
+        "source": "node_modules/@patternfly/*/package.json"
+      },
+      "directPatternflySourceModification": {
+        "classification": "UNKNOWN",
+        "reason": "No validator exists yet to compare node_modules contents with the package lock integrity metadata."
+      },
+      "localComponentNameMatchesPatternflyExport": {
+        "classification": "PASS",
+        "findings": []
+      },
+      "directPatternflyClassOverride": {
+        "classification": "PASS",
+        "findings": []
+      },
+      "hardcodedVisualValues": {
+        "classification": "PASS",
+        "findings": []
+      }
+    },
+    "heuristic": {
+      "potentialVisualOverrides": [],
+      "potentialLocalSubstitutes": []
+    },
+    "unknowns": [
+      {
+        "classification": "UNKNOWN",
+        "area": "component-props",
+        "reason": "Some used imports do not map to a single local TypeScript declaration with mechanically extractable props.",
+        "items": [
+          "BellIcon",
+          "ChartLineIcon",
+          "ExchangeAltIcon",
+          "HistoryIcon",
+          "WalletIcon"
+        ]
+      },
+      {
+        "classification": "UNKNOWN",
+        "area": "domain-composites",
+        "reason": "Local React components may be legitimate domain compositions or local substitutes; semantic intent requires a later rule.",
+        "items": [
+          "src/App.tsx:App",
+          "src/App.tsx:PortfolioOverview",
+          "src/App.tsx:HoldingsScreen",
+          "src/App.tsx:ActivityScreen",
+          "src/App.tsx:TradeTicket"
+        ]
+      }
+    ]
+  },
+  "exceptions": []
+}
