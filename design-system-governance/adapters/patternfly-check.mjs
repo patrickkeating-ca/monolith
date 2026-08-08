@@ -527,25 +527,81 @@ function isApprovedException(record, violation, now) {
   return record.files.includes(violation.file) || record.files.includes('*');
 }
 
+function exceptionMatchesViolation(record, violation) {
+  return record.rule === violation.rule && (record.files.includes(violation.file) || record.files.includes('*'));
+}
+
+function normalizeExceptionStatus(record, now) {
+  if (record.status === 'APPROVED') {
+    const expiresAt = Date.parse(record.expiresAt);
+    if (!Number.isFinite(expiresAt) || expiresAt <= now.getTime()) {
+      return 'EXPIRED';
+    }
+  }
+  return record.status;
+}
+
+function summarizeException(record, status, violation) {
+  return {
+    id: record.id,
+    rule: record.rule,
+    status,
+    project: record.project,
+    component: record.component ?? null,
+    affectedArea: record.affectedArea ?? null,
+    files: record.files,
+    reason: record.reason,
+    requestedBy: record.requestedBy,
+    requestedAt: record.requestedAt,
+    approvedBy: record.approvedBy,
+    approvedAt: record.approvedAt,
+    expiresAt: record.expiresAt,
+    file: record.file,
+    matchedViolation: violation ? `${violation.file}:${violation.line}` : null
+  };
+}
+
 function applyExceptions(violations, exceptionRecords, now) {
   const approvedExceptions = [];
+  const pendingExceptions = [];
+  const expiredExceptions = [];
   const activeViolations = [];
 
   for (const violation of violations) {
     const matching = exceptionRecords.find((record) => isApprovedException(record, violation, now));
     if (matching && violation.result === RESULT.EXCEPTION_REQUIRED) {
-      approvedExceptions.push({
-        id: matching.id,
-        rule: matching.rule,
-        file: matching.file,
-        matchedViolation: `${violation.file}:${violation.line}`
-      });
+      approvedExceptions.push(summarizeException(matching, 'APPROVED', violation));
     } else {
+      for (const record of exceptionRecords.filter((item) => exceptionMatchesViolation(item, violation))) {
+        const status = normalizeExceptionStatus(record, now);
+        if (status === 'REQUESTED') {
+          pendingExceptions.push(summarizeException(record, status, violation));
+        } else if (status === 'EXPIRED') {
+          expiredExceptions.push(summarizeException(record, status, violation));
+        }
+      }
       activeViolations.push(violation);
     }
   }
 
-  return { activeViolations, approvedExceptions };
+  return {
+    activeViolations,
+    approvedExceptions,
+    pendingExceptions: dedupeExceptions(pendingExceptions),
+    expiredExceptions: dedupeExceptions(expiredExceptions)
+  };
+}
+
+function dedupeExceptions(exceptions) {
+  const seen = new Set();
+  return exceptions.filter((exception) => {
+    const key = `${exception.id}:${exception.matchedViolation}`;
+    if (seen.has(key)) {
+      return false;
+    }
+    seen.add(key);
+    return true;
+  });
 }
 
 function summarizeRule(rule, findings, approvedExceptions) {
@@ -560,7 +616,7 @@ function summarizeRule(rule, findings, approvedExceptions) {
     return RESULT.UNKNOWN;
   }
   if (approvedExceptions.some((exception) => exception.rule === rule)) {
-    return 'PASS_WITH_APPROVED_EXCEPTIONS';
+    return 'EXCEPTION';
   }
   return RESULT.PASS;
 }
@@ -610,7 +666,11 @@ export function runDesignSystemCheck(options = {}) {
     ...exceptionData.malformed
   ];
 
-  const { activeViolations, approvedExceptions } = applyExceptions(findings, exceptionData.records, now);
+  const { activeViolations, approvedExceptions, pendingExceptions, expiredExceptions } = applyExceptions(
+    findings,
+    exceptionData.records,
+    now
+  );
   const unknowns = activeViolations.filter((finding) => finding.result === RESULT.UNKNOWN);
   const ruleResults = {};
   for (const rule of RULES) {
@@ -632,6 +692,8 @@ export function runDesignSystemCheck(options = {}) {
     violations: activeViolations.filter((finding) => finding.result !== RESULT.UNKNOWN),
     unknowns,
     approvedExceptions,
+    pendingExceptions,
+    expiredExceptions,
     exitCode: 0
   };
 }
@@ -656,6 +718,12 @@ export function formatHumanReport(result) {
   lines.push(`Violations: ${result.violations.length}`);
   lines.push(`Unknown: ${result.unknowns.length}`);
   lines.push(`Approved exceptions: ${result.approvedExceptions.length}`);
+  if (result.pendingExceptions.length > 0) {
+    lines.push(`Pending exceptions: ${result.pendingExceptions.length}`);
+  }
+  if (result.expiredExceptions.length > 0) {
+    lines.push(`Expired exceptions: ${result.expiredExceptions.length}`);
+  }
 
   const details = [...result.violations, ...result.unknowns];
   if (details.length > 0) {
@@ -679,6 +747,28 @@ export function formatHumanReport(result) {
     lines.push('');
     lines.push('Result:');
     lines.push(finding.result);
+    lines.push('');
+  }
+
+  for (const exception of [...result.pendingExceptions, ...result.expiredExceptions]) {
+    lines.push(exception.id);
+    lines.push(`Rule: ${exception.rule}`);
+    lines.push(`Status: ${exception.status}`);
+    lines.push(`Component: ${exception.component}`);
+    lines.push(`Area: ${exception.affectedArea}`);
+    lines.push(`Reason: ${exception.reason}`);
+    lines.push(`Expires: ${exception.expiresAt}`);
+    lines.push('Result: violation remains blocking');
+    lines.push('');
+  }
+
+  for (const exception of result.approvedExceptions) {
+    lines.push(exception.id);
+    lines.push(`Rule: ${exception.rule}`);
+    lines.push(`Component: ${exception.component}`);
+    lines.push(`Area: ${exception.affectedArea}`);
+    lines.push(`Reason: ${exception.reason}`);
+    lines.push(`Expires: ${exception.expiresAt}`);
     lines.push('');
   }
 

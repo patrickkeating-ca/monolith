@@ -1,0 +1,15 @@
+{
+  "id": "DS-EXCEPTION-001",
+  "rule": "DS005",
+  "status": "APPROVED",
+  "project": "PatternFly investing dashboard proof of concept",
+  "component": "Button",
+  "affectedArea": "Portfolio Overview / Trade CTA",
+  "files": ["src/App.tsx"],
+  "reason": "intentional visual differentiation for this governance proof of concept",
+  "requestedBy": "demo-user",
+  "requestedAt": "2026-08-07T18:53:22.823-07:00",
+  "approvedBy": "frontend-governance",
+  "approvedAt": "2026-08-07T18:54:19.343-07:00",
+  "expiresAt": "2026-09-06T18:53:22.823-07:00"
+}

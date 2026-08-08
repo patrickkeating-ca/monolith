@@ -155,7 +155,12 @@ describe('PatternFly design-system validator', () => {
       }
     );
 
-    expect(checkFixture(root).violations).toEqual(expect.arrayContaining([expect.objectContaining({ rule: 'DS005' })]));
+    const result = checkFixture(root);
+    expect(result.violations).toEqual(expect.arrayContaining([expect.objectContaining({ rule: 'DS005' })]));
+    expect(result.expiredExceptions).toEqual(
+      expect.arrayContaining([expect.objectContaining({ id: 'EX-002', status: 'EXPIRED' })])
+    );
+    expect(result.overall).toBe('FAIL_EXCEPTION_REQUIRED');
   });
 
   it('does not apply REQUESTED exceptions', () => {
