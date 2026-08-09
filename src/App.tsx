@@ -908,7 +908,7 @@ function formatCommandName(command: GovernanceCommandRun) {
   }
 
   if (command.label === 'Tests') {
-    return 'Test';
+    return 'Test suite';
   }
 
   return formatStatus(command.label.replaceAll('-', ' '));
