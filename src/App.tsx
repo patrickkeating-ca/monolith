@@ -41,7 +41,7 @@ import {
   ToolbarContent,
   ToolbarItem
 } from '@patternfly/react-core';
-import { Table, Tbody, Td, Th, Thead, Tr } from '@patternfly/react-table';
+import { SortByDirection, Table, Tbody, Td, Th, Thead, Tr, type ISortBy } from '@patternfly/react-table';
 import {
   Chart,
   ChartAxis,
@@ -787,35 +787,67 @@ function GovernanceReviewScreen() {
       <Card>
         <CardTitle>Previous verification runs</CardTitle>
         <CardBody>
-          <Table aria-label="Previous verification runs table">
-            <Thead>
-              <Tr>
-                <Th>Run</Th>
-                <Th>Command</Th>
-                <Th>Status</Th>
-                <Th>Exit code</Th>
-                <Th>Completed</Th>
-              </Tr>
-            </Thead>
-            <Tbody>
-              {report.testHistory.flatMap((run) =>
-                run.commands.map((command) => (
-                  <Tr key={`${run.id}-${command.label}`}>
-                    <Td dataLabel="Run">{new Date(run.id).toLocaleString()}</Td>
-                    <Td dataLabel="Command">{command.command}</Td>
-                    <Td dataLabel="Status">
-                      <StatusLabel status={command.status} />
-                    </Td>
-                    <Td dataLabel="Exit code">{command.exitCode}</Td>
-                    <Td dataLabel="Completed">{new Date(command.completedAt).toLocaleString()}</Td>
-                  </Tr>
-                ))
-              )}
-            </Tbody>
-          </Table>
+          <PreviousVerificationRunsTable testHistory={report.testHistory} />
         </CardBody>
       </Card>
     </main>
+  );
+}
+
+function PreviousVerificationRunsTable({ testHistory }: { testHistory: GovernanceReport['testHistory'] }) {
+  const [sortBy, setSortBy] = useState<ISortBy>({});
+  const rows = useMemo(
+    () =>
+      testHistory.slice(0, 3).flatMap((run) =>
+        run.commands.map((command) => ({
+          ...command,
+          commandName: formatCommandName(command),
+          runId: run.id
+        }))
+      ),
+    [testHistory]
+  );
+  const sortedRows = useMemo(() => {
+    if (sortBy.index !== 1 && sortBy.index !== 2) {
+      return rows;
+    }
+
+    const sortKey = sortBy.index === 1 ? 'commandName' : 'status';
+    const direction = sortBy.direction === SortByDirection.desc ? -1 : 1;
+    return [...rows].sort((a, b) => a[sortKey].localeCompare(b[sortKey]) * direction);
+  }, [rows, sortBy]);
+
+  const onSort = (
+    _event: React.MouseEvent,
+    columnIndex: number,
+    sortByDirection: SortByDirection
+  ) => {
+    setSortBy({ index: columnIndex, direction: sortByDirection });
+  };
+
+  return (
+    <Table aria-label="Previous verification runs table">
+      <Thead>
+        <Tr>
+          <Th>Run</Th>
+          <Th sort={{ sortBy, onSort, columnIndex: 1, 'aria-label': 'Sort by command' }}>Command</Th>
+          <Th sort={{ sortBy, onSort, columnIndex: 2, 'aria-label': 'Sort by status' }}>Status</Th>
+          <Th>Completed</Th>
+        </Tr>
+      </Thead>
+      <Tbody>
+        {sortedRows.map((command) => (
+          <Tr key={`${command.runId}-${command.label}`}>
+            <Td dataLabel="Run">{new Date(command.runId).toLocaleString()}</Td>
+            <Td dataLabel="Command">{command.commandName}</Td>
+            <Td dataLabel="Status">
+              <StatusLabel status={command.status} />
+            </Td>
+            <Td dataLabel="Completed">{new Date(command.completedAt).toLocaleString()}</Td>
+          </Tr>
+        ))}
+      </Tbody>
+    </Table>
   );
 }
 
@@ -864,4 +896,20 @@ function StatusLabel({ status }: { status: string }) {
 function formatStatus(status: string) {
   const words = status.replaceAll('_', ' ').toLowerCase();
   return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
+function formatCommandName(command: GovernanceCommandRun) {
+  if (command.label === 'Design-system governance') {
+    return 'Governance check';
+  }
+
+  if (command.label === 'Lint') {
+    return 'Run lint';
+  }
+
+  if (command.label === 'Tests') {
+    return 'Test';
+  }
+
+  return formatStatus(command.label.replaceAll('-', ' '));
 }
