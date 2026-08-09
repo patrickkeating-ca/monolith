@@ -808,12 +808,16 @@ function PreviousVerificationRunsTable({ testHistory }: { testHistory: Governanc
     [testHistory]
   );
   const sortedRows = useMemo(() => {
-    if (sortBy.index !== 1 && sortBy.index !== 2) {
+    if (sortBy.index !== 0 && sortBy.index !== 1 && sortBy.index !== 2) {
       return rows;
     }
 
-    const sortKey = sortBy.index === 1 ? 'commandName' : 'status';
     const direction = sortBy.direction === SortByDirection.desc ? -1 : 1;
+    if (sortBy.index === 0) {
+      return [...rows].sort((a, b) => (Date.parse(a.runId) - Date.parse(b.runId)) * direction);
+    }
+
+    const sortKey = sortBy.index === 1 ? 'commandName' : 'status';
     return [...rows].sort((a, b) => a[sortKey].localeCompare(b[sortKey]) * direction);
   }, [rows, sortBy]);
 
@@ -829,7 +833,7 @@ function PreviousVerificationRunsTable({ testHistory }: { testHistory: Governanc
     <Table aria-label="Previous verification runs table">
       <Thead>
         <Tr>
-          <Th>Run</Th>
+          <Th sort={{ sortBy, onSort, columnIndex: 0, 'aria-label': 'Sort by run date' }}>Run</Th>
           <Th sort={{ sortBy, onSort, columnIndex: 1, 'aria-label': 'Sort by command' }}>Command</Th>
           <Th sort={{ sortBy, onSort, columnIndex: 2, 'aria-label': 'Sort by status' }}>Status</Th>
           <Th>Completed</Th>
