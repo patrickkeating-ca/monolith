@@ -57,7 +57,6 @@ import BellIcon from '@patternfly/react-icons/dist/esm/icons/bell-icon';
 import ChartLineIcon from '@patternfly/react-icons/dist/esm/icons/chart-line-icon';
 import ExchangeAltIcon from '@patternfly/react-icons/dist/esm/icons/exchange-alt-icon';
 import HistoryIcon from '@patternfly/react-icons/dist/esm/icons/history-icon';
-import ShieldAltIcon from '@patternfly/react-icons/dist/esm/icons/shield-alt-icon';
 import WalletIcon from '@patternfly/react-icons/dist/esm/icons/wallet-icon';
 import {
   activity,
@@ -69,7 +68,7 @@ import {
   portfolioSummary
 } from './data';
 
-type Screen = 'overview' | 'holdings' | 'activity' | 'trade' | 'governance';
+type Screen = 'overview' | 'holdings' | 'activity' | 'trade';
 
 type TradeDraft = {
   side: 'Buy' | 'Sell';
@@ -139,8 +138,7 @@ const navItems: Array<{ id: Screen; label: string; icon: React.ReactNode }> = [
   { id: 'overview', label: 'Portfolio Overview', icon: <ChartLineIcon /> },
   { id: 'holdings', label: 'Holdings', icon: <WalletIcon /> },
   { id: 'activity', label: 'Activity', icon: <HistoryIcon /> },
-  { id: 'trade', label: 'Trade Ticket', icon: <ExchangeAltIcon /> },
-  { id: 'governance', label: 'Governance Review', icon: <ShieldAltIcon /> }
+  { id: 'trade', label: 'Trade Ticket', icon: <ExchangeAltIcon /> }
 ];
 
 const initialTrade: TradeDraft = {
@@ -153,6 +151,14 @@ const initialTrade: TradeDraft = {
 };
 
 export function App() {
+  if (window.location.pathname === '/governance-review') {
+    return <GovernanceReviewApp />;
+  }
+
+  return <DashboardApp />;
+}
+
+function DashboardApp() {
   const [activeScreen, setActiveScreen] = useState<Screen>('overview');
   const [search, setSearch] = useState('');
   const [tradeDraft, setTradeDraft] = useState<TradeDraft>(initialTrade);
@@ -233,7 +239,26 @@ export function App() {
             onSubmit={() => setShowTradeAlert(true)}
           />
         )}
-        {activeScreen === 'governance' && <GovernanceReviewScreen />}
+      </PageSection>
+    </Page>
+  );
+}
+
+function GovernanceReviewApp() {
+  const masthead = (
+    <Masthead>
+      <MastheadMain>
+        <MastheadBrand>
+          <span className="app-brand">Governance Review</span>
+        </MastheadBrand>
+      </MastheadMain>
+    </Masthead>
+  );
+
+  return (
+    <Page masthead={masthead} mainAriaLabel="Governance Review">
+      <PageSection hasBodyWrapper={false}>
+        <GovernanceReviewScreen />
       </PageSection>
     </Page>
   );

@@ -1,6 +1,6 @@
 # Reviewer experiment guide
 
-This repo demonstrates a PatternFly-based investing dashboard with an automated governance layer for visual/component rules and content rules.
+This repo demonstrates a PatternFly-based investing dashboard and a standalone Governance Review (GR) surface backed by automated visual/component and content rules.
 
 The goal of this exercise is to let reviewers make small intentional changes locally, run the checks, and see the results without opening a pull request.
 
@@ -50,7 +50,7 @@ Run the aggregate governance checker:
 npm run governance:check
 ```
 
-Generate the reviewer UI artifact:
+Generate the GR UI artifact:
 
 ```bash
 npm run governance:report
@@ -68,7 +68,13 @@ Then open:
 http://127.0.0.1:5173
 ```
 
-Use the left navigation item `Governance Review`.
+Open GR directly:
+
+```text
+http://127.0.0.1:5173/governance-review
+```
+
+GR is intentionally separate from the investing dashboard. The dashboard remains at `/`; the reviewer surface remains at `/governance-review`.
 
 ## Exercise 1: Change a standard button color
 
@@ -160,7 +166,7 @@ Reason:
 
 Button labels should use sentence case.
 
-## Exercise 3: View results in the reviewer UI
+## Exercise 3: View results in GR
 
 After making either exercise change, run:
 
@@ -169,13 +175,11 @@ npm run governance:report
 npm run dev
 ```
 
-Open:
+Open GR directly:
 
 ```text
-http://127.0.0.1:5173
+http://127.0.0.1:5173/governance-review
 ```
-
-Go to `Governance Review`.
 
 The screen shows:
 
@@ -199,7 +203,8 @@ Do not restore files if you are intentionally keeping the experiment change for 
 ## Notes for reviewers
 
 - The CLI validators are the source of truth.
-- The reviewer UI only displays generated JSON from `npm run governance:report`.
+- GR only displays generated JSON from `npm run governance:report`.
+- GR is standalone and should not be added to the investing dashboard navigation.
 - Do not edit `contract.json` to make a violation pass.
 - Do not edit validator rules to make a violation pass.
 - Do not create or approve an exception unless the exercise explicitly asks you to test exception workflow.
