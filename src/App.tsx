@@ -141,6 +141,8 @@ const navItems: Array<{ id: Screen; label: string; icon: React.ReactNode }> = [
   { id: 'trade', label: 'Trade Ticket', icon: <ExchangeAltIcon /> }
 ];
 
+const projectName = 'patternfly-investing-dashboard-poc';
+
 const initialTrade: TradeDraft = {
   side: 'Buy',
   orderType: 'Market',
@@ -641,7 +643,7 @@ function GovernanceReviewScreen() {
     return (
       <main className="screen" style={{ gap: t_global_spacer_400.var }}>
         <Title headingLevel="h1" size="2xl">
-          Governance Review
+          Governance Review: {projectName}
         </Title>
         <Alert title="Governance report is unavailable" variant="warning">
           The generated reviewer artifact is missing.
@@ -654,7 +656,7 @@ function GovernanceReviewScreen() {
     return (
       <main className="screen" style={{ gap: t_global_spacer_400.var }}>
         <Title headingLevel="h1" size="2xl">
-          Governance Review
+          Governance Review: {projectName}
         </Title>
         <Card>
           <CardBody>Loading governance report</CardBody>
@@ -673,8 +675,9 @@ function GovernanceReviewScreen() {
       <header className="screen-header">
         <div>
           <Title headingLevel="h1" size="2xl">
-            Governance Review
+            Governance Review: {projectName}
           </Title>
+          <span className="activity-meta">Project name: {projectName}</span>
           <span className="activity-meta">Generated {new Date(report.generatedAt).toLocaleString()}</span>
         </div>
         <StatusLabel status={report.governance.overall} />
@@ -855,5 +858,10 @@ function StatusLabel({ status }: { status: string }) {
         ? 'orange'
         : 'red';
 
-  return <Label color={color}>{status}</Label>;
+  return <Label color={color}>{formatStatus(status)}</Label>;
+}
+
+function formatStatus(status: string) {
+  const words = status.replaceAll('_', ' ').toLowerCase();
+  return words.charAt(0).toUpperCase() + words.slice(1);
 }
