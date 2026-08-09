@@ -9,7 +9,10 @@
     "lint": "eslint .",
     "test": "vitest run",
     "ds:inspect": "node design-system-governance/adapters/patternfly-inspect.mjs",
-    "ds:check": "node design-system-governance/adapters/patternfly-check.mjs"
+    "ds:check": "node design-system-governance/adapters/patternfly-check.mjs",
+    "content:check": "node design-system-governance/adapters/content-check.mjs",
+    "governance:check": "node design-system-governance/adapters/governance-check.mjs",
+    "governance:report": "node design-system-governance/adapters/generate-governance-report.mjs"
   },
   "dependencies": {
     "@patternfly/patternfly": "6.6.0",

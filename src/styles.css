@@ -71,6 +71,10 @@ body {
   margin-block-start: var(--pf-t--global--spacer--100);
 }
 
+.governance-summary {
+  margin-block-start: var(--pf-t--global--spacer--300);
+}
+
 @media (max-width: 64rem) {
   .dashboard-grid,
   .trade-grid {

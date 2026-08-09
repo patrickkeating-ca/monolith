@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ActionGroup,
   Alert,
@@ -57,6 +57,7 @@ import BellIcon from '@patternfly/react-icons/dist/esm/icons/bell-icon';
 import ChartLineIcon from '@patternfly/react-icons/dist/esm/icons/chart-line-icon';
 import ExchangeAltIcon from '@patternfly/react-icons/dist/esm/icons/exchange-alt-icon';
 import HistoryIcon from '@patternfly/react-icons/dist/esm/icons/history-icon';
+import ShieldAltIcon from '@patternfly/react-icons/dist/esm/icons/shield-alt-icon';
 import WalletIcon from '@patternfly/react-icons/dist/esm/icons/wallet-icon';
 import {
   activity,
@@ -68,7 +69,7 @@ import {
   portfolioSummary
 } from './data';
 
-type Screen = 'overview' | 'holdings' | 'activity' | 'trade';
+type Screen = 'overview' | 'holdings' | 'activity' | 'trade' | 'governance';
 
 type TradeDraft = {
   side: 'Buy' | 'Sell';
@@ -79,11 +80,67 @@ type TradeDraft = {
   timeInForce: 'Day' | 'Good till canceled';
 };
 
+type RuleResults = Record<string, string>;
+
+type GovernanceViolation = {
+  rule: string;
+  result: string;
+  file: string;
+  line: number;
+  found: string;
+  reason: string;
+  suggestedCorrection?: string;
+};
+
+type GovernanceException = {
+  id: string;
+  rule: string;
+  status: string;
+  component: string | null;
+  affectedArea: string | null;
+  reason: string;
+  expiresAt: string;
+};
+
+type GovernanceCommandRun = {
+  label: string;
+  command: string;
+  status: 'PASS' | 'FAIL';
+  exitCode: number;
+  completedAt: string;
+  durationMs: number;
+};
+
+type GovernanceReport = {
+  generatedAt: string;
+  governance: {
+    overall: string;
+    design: {
+      overall: string;
+      ruleResults: RuleResults;
+      violations: GovernanceViolation[];
+      unknowns: GovernanceViolation[];
+      approvedExceptions: GovernanceException[];
+    };
+    content: {
+      overall: string;
+      ruleResults: RuleResults;
+      violations: GovernanceViolation[];
+      unknowns: GovernanceViolation[];
+    };
+  };
+  testHistory: Array<{
+    id: string;
+    commands: GovernanceCommandRun[];
+  }>;
+};
+
 const navItems: Array<{ id: Screen; label: string; icon: React.ReactNode }> = [
   { id: 'overview', label: 'Portfolio Overview', icon: <ChartLineIcon /> },
   { id: 'holdings', label: 'Holdings', icon: <WalletIcon /> },
   { id: 'activity', label: 'Activity', icon: <HistoryIcon /> },
-  { id: 'trade', label: 'Trade Ticket', icon: <ExchangeAltIcon /> }
+  { id: 'trade', label: 'Trade Ticket', icon: <ExchangeAltIcon /> },
+  { id: 'governance', label: 'Governance Review', icon: <ShieldAltIcon /> }
 ];
 
 const initialTrade: TradeDraft = {
@@ -176,6 +233,7 @@ export function App() {
             onSubmit={() => setShowTradeAlert(true)}
           />
         )}
+        {activeScreen === 'governance' && <GovernanceReviewScreen />}
       </PageSection>
     </Page>
   );
@@ -523,4 +581,254 @@ function TradeTicket({
       </section>
     </main>
   );
+}
+
+function GovernanceReviewScreen() {
+  const [report, setReport] = useState<GovernanceReport | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let isMounted = true;
+    fetch('/governance-report.json')
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`Report request failed with ${response.status}`);
+        }
+        return response.json() as Promise<GovernanceReport>;
+      })
+      .then((nextReport) => {
+        if (isMounted) {
+          setReport(nextReport);
+        }
+      })
+      .catch((error: Error) => {
+        if (isMounted) {
+          setLoadError(error.message);
+        }
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  if (loadError) {
+    return (
+      <main className="screen" style={{ gap: t_global_spacer_400.var }}>
+        <Title headingLevel="h1" size="2xl">
+          Governance Review
+        </Title>
+        <Alert title="Governance report is unavailable" variant="warning">
+          The generated reviewer artifact is missing.
+        </Alert>
+      </main>
+    );
+  }
+
+  if (!report) {
+    return (
+      <main className="screen" style={{ gap: t_global_spacer_400.var }}>
+        <Title headingLevel="h1" size="2xl">
+          Governance Review
+        </Title>
+        <Card>
+          <CardBody>Loading governance report</CardBody>
+        </Card>
+      </main>
+    );
+  }
+
+  const design = report.governance.design;
+  const content = report.governance.content;
+  const latestRun = report.testHistory[0];
+  const findings = [...design.violations, ...design.unknowns, ...content.violations, ...content.unknowns];
+
+  return (
+    <main className="screen" style={{ gap: t_global_spacer_400.var }}>
+      <header className="screen-header">
+        <div>
+          <Title headingLevel="h1" size="2xl">
+            Governance Review
+          </Title>
+          <span className="activity-meta">Generated {new Date(report.generatedAt).toLocaleString()}</span>
+        </div>
+        <StatusLabel status={report.governance.overall} />
+      </header>
+
+      <section className="overview-grid" aria-label="Governance status">
+        <Card>
+          <CardTitle>Visual/components</CardTitle>
+          <CardBody>
+            <StatusLabel status={design.overall} />
+            <DescriptionList isCompact className="governance-summary">
+              <DescriptionListGroup>
+                <DescriptionListTerm>Violations</DescriptionListTerm>
+                <DescriptionListDescription>{design.violations.length}</DescriptionListDescription>
+              </DescriptionListGroup>
+              <DescriptionListGroup>
+                <DescriptionListTerm>Unknown</DescriptionListTerm>
+                <DescriptionListDescription>{design.unknowns.length}</DescriptionListDescription>
+              </DescriptionListGroup>
+              <DescriptionListGroup>
+                <DescriptionListTerm>Approved exceptions</DescriptionListTerm>
+                <DescriptionListDescription>{design.approvedExceptions.length}</DescriptionListDescription>
+              </DescriptionListGroup>
+            </DescriptionList>
+          </CardBody>
+        </Card>
+        <Card>
+          <CardTitle>Content</CardTitle>
+          <CardBody>
+            <StatusLabel status={content.overall} />
+            <DescriptionList isCompact className="governance-summary">
+              <DescriptionListGroup>
+                <DescriptionListTerm>Violations</DescriptionListTerm>
+                <DescriptionListDescription>{content.violations.length}</DescriptionListDescription>
+              </DescriptionListGroup>
+              <DescriptionListGroup>
+                <DescriptionListTerm>Unknown</DescriptionListTerm>
+                <DescriptionListDescription>{content.unknowns.length}</DescriptionListDescription>
+              </DescriptionListGroup>
+              <DescriptionListGroup>
+                <DescriptionListTerm>Rules</DescriptionListTerm>
+                <DescriptionListDescription>{Object.keys(content.ruleResults).length}</DescriptionListDescription>
+              </DescriptionListGroup>
+            </DescriptionList>
+          </CardBody>
+        </Card>
+        <Card>
+          <CardTitle>Latest verification</CardTitle>
+          <CardBody>
+            <DescriptionList isCompact className="governance-summary">
+              {latestRun.commands.map((command) => (
+                <DescriptionListGroup key={command.label}>
+                  <DescriptionListTerm>{command.label}</DescriptionListTerm>
+                  <DescriptionListDescription>
+                    <StatusLabel status={command.status} />
+                  </DescriptionListDescription>
+                </DescriptionListGroup>
+              ))}
+            </DescriptionList>
+          </CardBody>
+        </Card>
+      </section>
+
+      <Card>
+        <CardTitle>Findings</CardTitle>
+        <CardBody>
+          {findings.length === 0 ? (
+            <span>No blocking or unknown findings in the current report.</span>
+          ) : (
+            <FindingsTable findings={findings} />
+          )}
+        </CardBody>
+      </Card>
+
+      <Card>
+        <CardTitle>Approved exceptions</CardTitle>
+        <CardBody>
+          {design.approvedExceptions.length === 0 ? (
+            <span>No approved exceptions.</span>
+          ) : (
+            <Table aria-label="Approved exceptions table">
+              <Thead>
+                <Tr>
+                  <Th>ID</Th>
+                  <Th>Rule</Th>
+                  <Th>Component</Th>
+                  <Th>Area</Th>
+                  <Th>Expires</Th>
+                </Tr>
+              </Thead>
+              <Tbody>
+                {design.approvedExceptions.map((exception) => (
+                  <Tr key={exception.id}>
+                    <Td dataLabel="ID">{exception.id}</Td>
+                    <Td dataLabel="Rule">{exception.rule}</Td>
+                    <Td dataLabel="Component">{exception.component}</Td>
+                    <Td dataLabel="Area">{exception.affectedArea}</Td>
+                    <Td dataLabel="Expires">{new Date(exception.expiresAt).toLocaleDateString()}</Td>
+                  </Tr>
+                ))}
+              </Tbody>
+            </Table>
+          )}
+        </CardBody>
+      </Card>
+
+      <Card>
+        <CardTitle>Previous verification runs</CardTitle>
+        <CardBody>
+          <Table aria-label="Previous verification runs table">
+            <Thead>
+              <Tr>
+                <Th>Run</Th>
+                <Th>Command</Th>
+                <Th>Status</Th>
+                <Th>Exit code</Th>
+                <Th>Completed</Th>
+              </Tr>
+            </Thead>
+            <Tbody>
+              {report.testHistory.flatMap((run) =>
+                run.commands.map((command) => (
+                  <Tr key={`${run.id}-${command.label}`}>
+                    <Td dataLabel="Run">{new Date(run.id).toLocaleString()}</Td>
+                    <Td dataLabel="Command">{command.command}</Td>
+                    <Td dataLabel="Status">
+                      <StatusLabel status={command.status} />
+                    </Td>
+                    <Td dataLabel="Exit code">{command.exitCode}</Td>
+                    <Td dataLabel="Completed">{new Date(command.completedAt).toLocaleString()}</Td>
+                  </Tr>
+                ))
+              )}
+            </Tbody>
+          </Table>
+        </CardBody>
+      </Card>
+    </main>
+  );
+}
+
+function FindingsTable({ findings }: { findings: GovernanceViolation[] }) {
+  return (
+    <Table aria-label="Governance findings table">
+      <Thead>
+        <Tr>
+          <Th>Rule</Th>
+          <Th>Result</Th>
+          <Th>Location</Th>
+          <Th>Reason</Th>
+          <Th>Suggested correction</Th>
+        </Tr>
+      </Thead>
+      <Tbody>
+        {findings.map((finding) => (
+          <Tr key={`${finding.rule}-${finding.file}-${finding.line}`}>
+            <Td dataLabel="Rule">{finding.rule}</Td>
+            <Td dataLabel="Result">
+              <StatusLabel status={finding.result} />
+            </Td>
+            <Td dataLabel="Location">
+              {finding.file}:{finding.line}
+            </Td>
+            <Td dataLabel="Reason">{finding.reason}</Td>
+            <Td dataLabel="Suggested correction">{finding.suggestedCorrection ?? 'Not available'}</Td>
+          </Tr>
+        ))}
+      </Tbody>
+    </Table>
+  );
+}
+
+function StatusLabel({ status }: { status: string }) {
+  const color =
+    status === 'PASS' || status === 'PASS_WITH_APPROVED_EXCEPTIONS' || status === 'EXCEPTION'
+      ? 'green'
+      : status === 'UNKNOWN'
+        ? 'orange'
+        : 'red';
+
+  return <Label color={color}>{status}</Label>;
 }

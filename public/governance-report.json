@@ -1,0 +1,192 @@
+{
+  "generatedAt": "2026-08-08T22:48:32.251Z",
+  "governance": {
+    "timestamp": "2026-08-08T22:48:32.251Z",
+    "overall": "PASS_WITH_APPROVED_EXCEPTIONS",
+    "design": {
+      "designSystem": "PatternFly",
+      "designSystemVersion": "6.6.0",
+      "timestamp": "2026-08-08T22:48:32.251Z",
+      "overall": "PASS_WITH_APPROVED_EXCEPTIONS",
+      "ruleResults": {
+        "DS001": "PASS",
+        "DS002": "PASS",
+        "DS003": "PASS",
+        "DS004": "PASS",
+        "DS005": "EXCEPTION",
+        "DS006": "PASS",
+        "DS007": "PASS"
+      },
+      "violations": [],
+      "unknowns": [],
+      "approvedExceptions": [
+        {
+          "id": "DS-EXCEPTION-001",
+          "rule": "DS005",
+          "status": "APPROVED",
+          "project": "PatternFly investing dashboard proof of concept",
+          "component": "Button",
+          "affectedArea": "Portfolio Overview / Trade CTA",
+          "files": [
+            "src/App.tsx"
+          ],
+          "reason": "intentional visual differentiation for this governance proof of concept",
+          "requestedBy": "demo-user",
+          "requestedAt": "2026-08-07T18:53:22.823-07:00",
+          "approvedBy": "frontend-governance",
+          "approvedAt": "2026-08-07T18:54:19.343-07:00",
+          "expiresAt": "2026-09-06T18:53:22.823-07:00",
+          "file": "design-system-governance/exceptions/DS-EXCEPTION-001.json",
+          "matchedViolation": "src/App.tsx:249"
+        }
+      ],
+      "pendingExceptions": [],
+      "expiredExceptions": [],
+      "exitCode": 0
+    },
+    "content": {
+      "domain": "Content",
+      "guideline": "Application content guidelines",
+      "timestamp": "2026-08-08T22:48:32.251Z",
+      "overall": "PASS",
+      "ruleResults": {
+        "CONTENT001": "PASS"
+      },
+      "violations": [],
+      "unknowns": [],
+      "exitCode": 0
+    },
+    "exitCode": 0
+  },
+  "testHistory": [
+    {
+      "id": "2026-08-08T22:48:32.251Z",
+      "commands": [
+        {
+          "label": "Design-system governance",
+          "command": "internal runGovernanceCheck()",
+          "status": "PASS",
+          "exitCode": 0,
+          "startedAt": "2026-08-08T22:48:32.251Z",
+          "completedAt": "2026-08-08T22:48:32.284Z",
+          "durationMs": 0
+        },
+        {
+          "label": "Lint",
+          "command": "npm.cmd run lint",
+          "status": "PASS",
+          "exitCode": 0,
+          "startedAt": "2026-08-08T22:48:32.285Z",
+          "completedAt": "2026-08-08T22:48:34.959Z",
+          "durationMs": 2674
+        },
+        {
+          "label": "Tests",
+          "command": "npm.cmd test",
+          "status": "PASS",
+          "exitCode": 0,
+          "startedAt": "2026-08-08T22:48:34.959Z",
+          "completedAt": "2026-08-08T22:48:37.744Z",
+          "durationMs": 2785
+        }
+      ]
+    },
+    {
+      "id": "2026-08-08T22:41:42.216Z",
+      "commands": [
+        {
+          "label": "Design-system governance",
+          "command": "internal runGovernanceCheck()",
+          "status": "PASS",
+          "exitCode": 0,
+          "startedAt": "2026-08-08T22:41:42.216Z",
+          "completedAt": "2026-08-08T22:41:42.249Z",
+          "durationMs": 0
+        },
+        {
+          "label": "Lint",
+          "command": "npm.cmd run lint",
+          "status": "PASS",
+          "exitCode": 0,
+          "startedAt": "2026-08-08T22:41:42.249Z",
+          "completedAt": "2026-08-08T22:41:44.920Z",
+          "durationMs": 2671
+        },
+        {
+          "label": "Tests",
+          "command": "npm.cmd test",
+          "status": "PASS",
+          "exitCode": 0,
+          "startedAt": "2026-08-08T22:41:44.920Z",
+          "completedAt": "2026-08-08T22:41:47.744Z",
+          "durationMs": 2824
+        }
+      ]
+    },
+    {
+      "id": "2026-08-08T22:39:03.174Z",
+      "commands": [
+        {
+          "label": "Design-system governance",
+          "command": "internal runGovernanceCheck()",
+          "status": "PASS",
+          "exitCode": 0,
+          "startedAt": "2026-08-08T22:39:03.174Z",
+          "completedAt": "2026-08-08T22:39:03.215Z",
+          "durationMs": 0
+        },
+        {
+          "label": "Lint",
+          "command": "npm.cmd run lint",
+          "status": "PASS",
+          "exitCode": 0,
+          "startedAt": "2026-08-08T22:39:03.215Z",
+          "completedAt": "2026-08-08T22:39:06.012Z",
+          "durationMs": 2797
+        },
+        {
+          "label": "Tests",
+          "command": "npm.cmd test",
+          "status": "FAIL",
+          "exitCode": 1,
+          "startedAt": "2026-08-08T22:39:06.012Z",
+          "completedAt": "2026-08-08T22:39:07.137Z",
+          "durationMs": 1125,
+          "stderr": "✘ [ERROR] Cannot read directory \"../..\": Access is denied.\n\n✘ [ERROR] Could not resolve \"C:\\\\Users\\\\patri\\\\Projects\\\\monolith\\\\vite.config.ts\"\n\n\u001b[31mfailed to load config from C:\\Users\\patri\\Projects\\monolith\\vite.config.ts\u001b[39m\n\n\u001b[31m⎯⎯⎯⎯⎯⎯⎯\u001b[39m\u001b[1m\u001b[41m Startup Error \u001b[49m\u001b[22m\u001b[31m⎯⎯⎯⎯⎯⎯⎯⎯\u001b[39m\nError: Build failed with 2 errors:\nerror: Cannot read directory \"../..\": Access is denied.\nerror: Could not resolve \"C:\\\\Users\\\\patri\\\\Projects\\\\monolith\\\\vite.config.ts\"\n    at failureErrorWithLog (C:\\Users\\patri\\Projects\\monolith\\node_modules\\esbuild\\lib\\main.js:1467:15)\n    at C:\\Users\\patri\\Projects\\monolith\\node_modules\\esbuild\\lib\\main.js:926:25\n    at runOnEndCallbacks (C:\\Users\\patri\\Projects\\monolith\\node_modules\\esbuild\\lib\\main.js:1307:45)\n    at buildResponseToResult (C:\\Users\\patri\\Projects\\monolith\\node_modules\\esbuild\\lib\\main.js:924:7)\n    at C:\\Users\\patri\\Projects\\monolith\\node_modules\\esbuild\\lib\\main.js:951:16\n    at responseCallbacks.<computed> (C:\\Users\\patri\\Projects\\m"
+        }
+      ]
+    },
+    {
+      "id": "2026-08-08T22:38:23.749Z",
+      "commands": [
+        {
+          "label": "Design-system governance",
+          "command": "internal runGovernanceCheck()",
+          "status": "PASS",
+          "exitCode": 0,
+          "startedAt": "2026-08-08T22:38:23.749Z",
+          "completedAt": "2026-08-08T22:38:23.797Z",
+          "durationMs": 0
+        },
+        {
+          "label": "Lint",
+          "command": "npm.cmd run lint",
+          "status": "FAIL",
+          "exitCode": 1,
+          "startedAt": "2026-08-08T22:38:23.797Z",
+          "completedAt": "2026-08-08T22:38:23.799Z",
+          "durationMs": 2
+        },
+        {
+          "label": "Tests",
+          "command": "npm.cmd test",
+          "status": "FAIL",
+          "exitCode": 1,
+          "startedAt": "2026-08-08T22:38:23.799Z",
+          "completedAt": "2026-08-08T22:38:23.799Z",
+          "durationMs": 0
+        }
+      ]
+    }
+  ]
+}

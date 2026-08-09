@@ -1,0 +1,19 @@
+{
+  "name": "Application content guidelines",
+  "sources": [
+    "PatternFly content guidance",
+    "Project governance policy"
+  ],
+  "rules": {
+    "CONTENT001": {
+      "name": "PatternFly Button labels use sentence case",
+      "status": "ACTIVE",
+      "scope": "Static text children of Button imported from @patternfly/react-core",
+      "classification": {
+        "pass": "Single-word labels or labels already in sentence case.",
+        "fixable": "Multi-word labels with title case or all-uppercase words where a sentence-case correction is deterministic.",
+        "unknown": "Dynamic or non-text labels where visible copy cannot be determined from source."
+      }
+    }
+  }
+}
