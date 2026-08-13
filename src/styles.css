@@ -10,6 +10,10 @@ body {
   font-weight: var(--pf-t--global--font--weight--heading--bold);
 }
 
+.pf-v6-c-button {
+  background-color: hotpink;
+}
+
 .screen {
   display: flex;
   flex-direction: column;
