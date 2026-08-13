@@ -574,7 +574,7 @@ function TradeTicket({
                   Stage mock order
                 </Button>
                 <Button variant="link" type="button" onClick={() => onDraftChange(initialTrade)}>
-                  Reset
+                  Reset Order
                 </Button>
               </ActionGroup>
             </Form>
